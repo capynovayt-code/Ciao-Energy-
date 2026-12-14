@@ -1,0 +1,6 @@
+{
+  "name": "Cluley — Sugar-free mints",
+  "description": "Five-flavour sugar-free mint tin product hero for Cluley with burst transitions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

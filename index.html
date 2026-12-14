@@ -1,0 +1,4480 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Ciao Energy — 250ml / Zero Bullshit</title>
+    <meta name="description" content="Les 4 saveurs Ciao Energy 250ml : rendu studio 3D, fraîcheur intense, codes promo et pack sur-mesure." />
+    <meta property="og:title" content="Ciao Energy — 250ml / Zero Bullshit" />
+    <meta property="og:description" content="Les 4 saveurs Ciao Energy 250ml avec fruits studio 3D et pack sur-mesure." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@1,62..125,900&family=DM+Sans:wght@500;700;800&display=swap"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <style>
+      :root {
+        --cream: #fff5ea;
+        --ink: #2b1014;
+        --sticker: #3a0b10;
+        --c1: #ffc2d1;
+        --c2: #d93860;
+        --glow: #ff7a99;
+        --sb: 0px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        height: 100%;
+        background: var(--c2);
+        overflow: hidden;
+        touch-action: none;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        touch-action: none;
+        font: 500 15px/1.4 "DM Sans", system-ui, sans-serif;
+        color: var(--ink);
+        user-select: none;
+        -webkit-user-select: none;
+      }
+
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        padding: 0;
+        margin: 0;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      input,
+      select,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+
+      button:focus-visible,
+      a:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      textarea:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 3px;
+      }
+
+      .bg,
+      .bg-flood,
+      .grain,
+      .vfx-canvas {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+      }
+
+      .bg {
+        z-index: 0;
+        background: radial-gradient(120% 120% at 8% 0%, var(--c1) 0%, var(--c2) 78%);
+      }
+
+      .bg-flood {
+        z-index: 1;
+        clip-path: circle(0px at 0px 0px);
+        will-change: clip-path;
+      }
+
+      .paris-skyline {
+        position: fixed;
+        left: -4%;
+        right: -4%;
+        bottom: -2px;
+        height: clamp(95px, 16vh, 175px);
+        z-index: 2;
+        pointer-events: none;
+        opacity: 0.085;
+        mix-blend-mode: multiply;
+        color: var(--ink);
+        will-change: transform;
+      }
+
+      .paris-skyline svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .grain {
+        z-index: 2;
+        opacity: 0.06;
+        mix-blend-mode: multiply;
+        background-repeat: repeat;
+        background-size: 160px 160px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+
+      .vfx-canvas {
+        z-index: 2;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      #sb-probe {
+        position: fixed;
+        left: 0;
+        bottom: 0;
+        width: 0;
+        height: env(safe-area-inset-bottom, 0px);
+        pointer-events: none;
+        visibility: hidden;
+      }
+
+      .stage {
+        position: fixed;
+        left: 0;
+        top: 0;
+        transform-origin: 0 0;
+        z-index: 3;
+      }
+
+      .art {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1344px;
+        height: 752px;
+        transform-origin: 0 0;
+        pointer-events: none;
+        visibility: hidden;
+      }
+
+      .art-box,
+      .px,
+      .fx,
+      .fl {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      .art canvas,
+      .art img,
+      .art svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .layer-aura {
+        left: 690px;
+        top: 140px;
+        width: 520px;
+        height: 620px;
+      }
+
+      .can-aura {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle at 50% 48%,
+          rgba(255, 245, 234, 0.55) 0%,
+          var(--glow) 34%,
+          rgba(255, 255, 255, 0) 72%
+        );
+        filter: blur(28px);
+        opacity: 0.72;
+        mix-blend-mode: screen;
+        will-change: transform, opacity;
+      }
+
+      .layer-shock {
+        left: 720px;
+        top: 230px;
+        width: 460px;
+        height: 460px;
+      }
+
+      .shock-ring {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        border: 3px solid rgba(255, 245, 234, 0.85);
+        box-shadow:
+          0 0 36px rgba(255, 245, 234, 0.7),
+          inset 0 0 28px rgba(255, 245, 234, 0.45);
+        opacity: 0;
+        transform: scale(0.15);
+      }
+
+      .layer-fruit {
+        left: 866px;
+        top: 22px;
+        width: 196px;
+        height: 196px;
+      }
+
+      .layer-fruit canvas {
+        object-fit: contain;
+        filter: drop-shadow(0 18px 26px rgba(43, 16, 20, 0.24));
+      }
+
+      .layer-splash {
+        left: 0;
+        top: 117px;
+        width: 930px;
+        height: 565px;
+      }
+
+      .layer-drops {
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      .layer-can {
+        left: 815px;
+        top: 165px;
+        width: 275px;
+        height: 615px;
+        pointer-events: auto;
+        cursor: pointer;
+        perspective: 900px;
+      }
+
+      .can-3d {
+        position: absolute;
+        inset: 0;
+        transform-style: preserve-3d;
+        will-change: transform;
+      }
+
+      .layer-can .fx {
+        transition: filter 0.35s ease;
+      }
+
+      .layer-can:hover .fx {
+        filter: brightness(1.05);
+      }
+
+      .layer-can canvas.can-body {
+        object-fit: contain;
+        filter: drop-shadow(0 30px 42px rgba(43, 16, 20, 0.34));
+      }
+
+      .cond-canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+
+      .can-sheen {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        mix-blend-mode: screen;
+        opacity: 0;
+      }
+
+      .can-sheen::after {
+        content: "";
+        position: absolute;
+        top: -30%;
+        left: -60%;
+        width: 55%;
+        height: 160%;
+        background: linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0) 0%,
+          rgba(255, 245, 234, 0.55) 50%,
+          rgba(255, 255, 255, 0) 100%
+        );
+        transform: rotate(22deg);
+      }
+
+      .layer-sticker {
+        left: 1030px;
+        top: 195px;
+        width: 105px;
+        height: 104px;
+      }
+
+      .sticker-svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+        overflow: visible;
+        filter: drop-shadow(0 10px 18px rgba(43, 16, 20, 0.25));
+      }
+
+      .sticker-txt {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-family: "Archivo", "Arial Black", sans-serif;
+        font-style: italic;
+        font-weight: 900;
+        font-variation-settings: "wdth" 100;
+        font-size: 20px;
+        line-height: 0.92;
+        color: var(--cream);
+        text-transform: uppercase;
+        text-align: center;
+        transform: rotate(-6deg);
+        white-space: nowrap;
+      }
+
+      /* Headline */
+      .layer-headline {
+        left: 60px;
+        top: 158px;
+        width: auto;
+        height: auto;
+        transform-origin: 0 0;
+      }
+
+      .layer-headline .px {
+        position: relative;
+        width: auto;
+        height: auto;
+      }
+
+      .hl {
+        margin: 0;
+        font-family: "Archivo", "Arial Black", sans-serif;
+        font-style: italic;
+        font-weight: 900;
+        font-variation-settings: "wdth" 74;
+        font-size: 166px;
+        line-height: 0.88;
+        letter-spacing: -0.02em;
+        text-transform: uppercase;
+        color: var(--cream);
+        white-space: nowrap;
+        transform: rotate(-9.5deg);
+        transform-origin: 0 0;
+        pointer-events: none;
+        text-shadow:
+          0 12px 32px rgba(43, 16, 20, 0.16),
+          0 2px 0 rgba(43, 16, 20, 0.06);
+      }
+
+      .hl-line {
+        display: block;
+        width: max-content;
+        overflow: hidden;
+        padding: 0.09em 0.12em 0.02em 0.02em;
+        margin: -0.09em -0.12em -0.02em -0.02em;
+      }
+
+      .hl-line + .hl-line {
+        margin-left: 0.26em;
+      }
+
+      .hl-ch {
+        display: inline-block;
+        pointer-events: auto;
+        cursor: default;
+        will-change: transform;
+      }
+
+      /* UI Elements */
+      .logo {
+        position: absolute;
+        left: 55px;
+        top: 15px;
+        width: 187px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        z-index: 5;
+      }
+
+      .logo svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+        overflow: visible;
+      }
+
+      .nav {
+        position: absolute;
+        left: 484px;
+        top: 34px;
+        display: flex;
+        align-items: center;
+        gap: 36px;
+        font-weight: 700;
+        font-size: 15.5px;
+        letter-spacing: -0.01em;
+        z-index: 5;
+      }
+
+      .nav-link {
+        position: relative;
+        padding-bottom: 10px;
+        white-space: nowrap;
+      }
+
+      .squiggle {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 7px;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+      }
+
+      .nav-link:hover .squiggle,
+      .nav-link.active .squiggle {
+        opacity: 1;
+      }
+
+      .lang-btn {
+        position: absolute;
+        right: 320px;
+        top: 20px;
+        height: 45px;
+        padding: 0 14px;
+        border-radius: 99px;
+        background: var(--cream);
+        color: var(--ink);
+        font-weight: 800;
+        font-size: 13px;
+        letter-spacing: 0.04em;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 5;
+        box-shadow: 0 10px 24px rgba(43, 16, 20, 0.1);
+        transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.1, 1);
+      }
+
+      .lang-btn:hover {
+        transform: scale(1.05);
+      }
+
+      .sfx-btn {
+        position: absolute;
+        right: 263px;
+        top: 20px;
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background: var(--cream);
+        color: var(--ink);
+        display: grid;
+        place-items: center;
+        z-index: 5;
+        box-shadow: 0 10px 24px rgba(43, 16, 20, 0.1);
+        transition:
+          transform 0.35s cubic-bezier(0.2, 0.7, 0.1, 1),
+          background-color 0.3s ease,
+          color 0.3s ease;
+      }
+
+      .sfx-btn:hover {
+        transform: scale(1.06);
+      }
+
+      .sfx-btn.muted {
+        opacity: 0.78;
+      }
+
+      .sfx-btn svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .mytin {
+        position: absolute;
+        right: 83px;
+        top: 16px;
+        min-width: 166px;
+        padding: 0 18px;
+        height: 53px;
+        border-radius: 99px;
+        background: var(--cream);
+        color: var(--ink);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        z-index: 5;
+        box-shadow: 0 10px 24px rgba(43, 16, 20, 0.12);
+        transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.1, 1);
+      }
+
+      .mytin:hover {
+        transform: scale(1.04);
+      }
+
+      .mytin-icon {
+        width: 24px;
+        height: 24px;
+        flex: 0 0 24px;
+      }
+
+      .mytin-label {
+        font-weight: 800;
+        font-size: 15.5px;
+        white-space: nowrap;
+      }
+
+      .mytin-count {
+        min-width: 28px;
+        height: 28px;
+        padding: 0 7px;
+        border-radius: 99px;
+        background: var(--ink);
+        color: var(--cream);
+        font-size: 13px;
+        font-weight: 800;
+        display: grid;
+        place-items: center;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .label-row {
+        position: absolute;
+        left: 56px;
+        top: 94px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 800;
+        font-size: 11.5px;
+        letter-spacing: 0.17em;
+        text-transform: uppercase;
+        color: var(--ink);
+        z-index: 5;
+        white-space: nowrap;
+        cursor: pointer;
+      }
+
+      .label-star {
+        width: 18px;
+        height: 18px;
+        flex: 0 0 18px;
+      }
+
+      .label-rule {
+        width: 32px;
+        height: 1.5px;
+        background: var(--ink);
+      }
+
+      .label-counter {
+        display: inline-block;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .desc-wrap {
+        position: absolute;
+        left: 56px;
+        bottom: 105px;
+        width: 360px;
+        z-index: 5;
+      }
+
+      .desc {
+        margin: 0;
+        font-weight: 500;
+        font-size: 15.5px;
+        line-height: 1.42;
+        min-height: 44px;
+        color: var(--ink);
+      }
+
+      .ing {
+        margin-top: 13px;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 800;
+        font-size: 14px;
+        color: var(--ink);
+      }
+
+      .ing-text {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        text-decoration-thickness: 1.5px;
+      }
+
+      .ing-plus {
+        font-weight: 800;
+        font-size: 16px;
+        line-height: 1;
+      }
+
+      .controls {
+        position: absolute;
+        left: 56px;
+        bottom: 25px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        z-index: 5;
+      }
+
+      .qty-pill {
+        width: 124px;
+        height: 53px;
+        border-radius: 99px;
+        background: var(--cream);
+        color: var(--ink);
+        padding: 0 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-weight: 800;
+        font-size: 16px;
+        flex: 0 0 124px;
+        box-shadow: 0 10px 24px rgba(43, 16, 20, 0.1);
+      }
+
+      .qty-btn {
+        width: 26px;
+        height: 26px;
+        font-size: 24px;
+        line-height: 1;
+        font-weight: 500;
+        display: grid;
+        place-items: center;
+        transition: transform 0.15s ease;
+      }
+
+      .qty-btn:active {
+        transform: scale(0.8);
+      }
+
+      .qty-val {
+        display: inline-block;
+        min-width: 14px;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .add-pill {
+        position: relative;
+        overflow: hidden;
+        height: 53px;
+        padding: 0 30px;
+        border-radius: 99px;
+        background: var(--cream);
+        color: var(--ink);
+        font-weight: 800;
+        font-size: 16px;
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        white-space: nowrap;
+        box-shadow: 0 10px 24px rgba(43, 16, 20, 0.12);
+        transition:
+          background-color 0.4s cubic-bezier(0.2, 0.7, 0.1, 1),
+          color 0.4s cubic-bezier(0.2, 0.7, 0.1, 1),
+          transform 0.4s cubic-bezier(0.2, 0.7, 0.1, 1),
+          box-shadow 0.4s ease;
+      }
+
+      .add-pill::before {
+        content: "";
+        position: absolute;
+        top: -20%;
+        left: -80%;
+        width: 45%;
+        height: 140%;
+        background: linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0) 0%,
+          rgba(255, 255, 255, 0.55) 50%,
+          rgba(255, 255, 255, 0) 100%
+        );
+        transform: skewX(-24deg);
+        transition: left 0.65s cubic-bezier(0.2, 0.7, 0.1, 1);
+        pointer-events: none;
+      }
+
+      .add-pill:hover::before {
+        left: 140%;
+      }
+
+      .add-pill:hover {
+        background: var(--ink);
+        color: var(--cream);
+        transform: translateY(-2px);
+        box-shadow: 0 16px 32px rgba(43, 16, 20, 0.22);
+      }
+
+      .add-pill:active {
+        transform: scale(0.96);
+      }
+
+      .add-div {
+        width: 1.5px;
+        height: 20px;
+        background: currentColor;
+        opacity: 0.6;
+      }
+
+      .add-price {
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Flavour selector & arrows */
+      .arr {
+        position: absolute;
+        right: 51px;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        border: 1.6px solid var(--ink);
+        color: var(--ink);
+        display: grid;
+        place-items: center;
+        z-index: 5;
+        transition:
+          background-color 0.3s ease,
+          color 0.3s ease,
+          transform 0.15s ease;
+      }
+
+      .arr-up {
+        top: 196px;
+      }
+
+      .arr-down {
+        top: 558px;
+      }
+
+      .arr svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .arr:hover {
+        background: var(--ink);
+        color: var(--cream);
+      }
+
+      .arr:active {
+        transform: scale(0.9);
+      }
+
+      .sel {
+        position: absolute;
+        right: 34px;
+        top: 248px;
+        width: 73px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        z-index: 5;
+      }
+
+      .sel-btn {
+        position: relative;
+        width: 73px;
+        height: 68px;
+        padding: 4px;
+        display: grid;
+        place-items: center;
+      }
+
+      .sel-can {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        min-width: 0;
+        min-height: 0;
+        display: block;
+        filter: saturate(0.85);
+        transition:
+          transform 0.4s cubic-bezier(0.2, 0.7, 0.1, 1),
+          filter 0.3s ease;
+      }
+
+      .sel-can canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+      }
+
+      .sel-btn:hover .sel-can {
+        transform: scale(1.1) rotate(-6deg);
+      }
+
+      .sel-btn.active .sel-can {
+        transform: scale(1.18);
+        filter: saturate(1) drop-shadow(0 8px 14px rgba(43, 16, 20, 0.24));
+      }
+
+      .sel-dot {
+        position: absolute;
+        left: -10px;
+        top: 50%;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--ink);
+        transform: translateY(-50%) scale(0);
+        transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.1, 1);
+        pointer-events: none;
+      }
+
+      .sel-btn.active .sel-dot {
+        transform: translateY(-50%) scale(1);
+      }
+
+      /* Flying item overlay */
+      .fly-layer {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 20;
+      }
+
+      .fly-item {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 34px;
+        height: 76px;
+        pointer-events: none;
+        will-change: transform, opacity;
+      }
+
+      .fly-item canvas {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+      }
+
+      /* Popovers, Taste Comparison & 6-Pack Crate Checkout */
+      .popover {
+        position: fixed;
+        z-index: 30;
+        background: var(--cream);
+        color: var(--ink);
+        border-radius: 24px;
+        padding: 20px 22px;
+        width: min(390px, calc(100vw - 32px));
+        max-height: calc(100vh - 32px);
+        overflow-y: auto;
+        touch-action: pan-y;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+        box-shadow: 0 24px 60px rgba(43, 16, 20, 0.28);
+        display: none;
+      }
+
+      .popover.open {
+        display: block;
+      }
+
+      .pop-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+
+      .pop-title {
+        font-weight: 800;
+        font-size: 15.5px;
+        letter-spacing: -0.01em;
+      }
+
+      .pop-close {
+        width: 28px;
+        height: 28px;
+        flex: 0 0 28px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      .pop-close:hover {
+        background: rgba(43, 16, 20, 0.08);
+      }
+
+      .pop-body {
+        font-size: 13.5px;
+        line-height: 1.45;
+      }
+
+      .pop-meta-line {
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        opacity: 0.78;
+        margin-bottom: 8px;
+      }
+
+      .pop-quote {
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: rgba(43, 16, 20, 0.06);
+        font-size: 12.5px;
+        font-style: italic;
+        margin-bottom: 12px;
+      }
+
+      .taste-bars {
+        display: grid;
+        gap: 7px;
+        margin-bottom: 12px;
+      }
+
+      .taste-row {
+        display: grid;
+        grid-template-columns: 72px 1fr 34px;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .taste-track {
+        height: 6px;
+        border-radius: 99px;
+        background: rgba(43, 16, 20, 0.12);
+        overflow: hidden;
+      }
+
+      .taste-fill {
+        height: 100%;
+        border-radius: 99px;
+        background: var(--ink);
+      }
+
+      .cmp-box {
+        border-radius: 14px;
+        background: rgba(43, 16, 20, 0.055);
+        padding: 10px 12px;
+        margin-bottom: 12px;
+        font-size: 12px;
+      }
+
+      .cmp-head {
+        display: grid;
+        grid-template-columns: 1fr 82px 82px;
+        font-weight: 800;
+        padding-bottom: 6px;
+        border-bottom: 1px solid rgba(43, 16, 20, 0.12);
+        margin-bottom: 6px;
+      }
+
+      .cmp-row {
+        display: grid;
+        grid-template-columns: 1fr 82px 82px;
+        padding: 3px 0;
+        align-items: center;
+      }
+
+      .cmp-old {
+        opacity: 0.55;
+        text-decoration: line-through;
+      }
+
+      .pop-grid {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 5px 14px;
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px solid rgba(43, 16, 20, 0.14);
+        font-size: 12.5px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .sub-toggle {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 99px;
+        background: rgba(43, 16, 20, 0.08);
+        margin-bottom: 12px;
+      }
+
+      .sub-opt {
+        padding: 7px 10px;
+        border-radius: 99px;
+        font-size: 12px;
+        font-weight: 800;
+        text-align: center;
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+
+      .sub-opt.active {
+        background: var(--ink);
+        color: var(--cream);
+      }
+
+      .crate-progress {
+        margin: 4px 0 10px;
+      }
+
+      .crate-prog-text {
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 5px;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .crate-track {
+        height: 7px;
+        border-radius: 99px;
+        background: rgba(43, 16, 20, 0.12);
+        overflow: hidden;
+      }
+
+      .crate-fill {
+        height: 100%;
+        border-radius: 99px;
+        background: var(--ink);
+        transition: width 0.35s cubic-bezier(0.2, 0.7, 0.1, 1);
+      }
+
+      .crate-slots {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 6px;
+        padding: 10px;
+        border-radius: 16px;
+        background: rgba(43, 16, 20, 0.06);
+        margin-bottom: 10px;
+      }
+
+      .crate-slot {
+        position: relative;
+        height: 50px;
+        border-radius: 10px;
+        border: 1.5px dashed rgba(43, 16, 20, 0.22);
+        display: grid;
+        place-items: center;
+      }
+
+      .crate-slot.filled {
+        border-style: solid;
+        border-color: rgba(43, 16, 20, 0.14);
+        background: rgba(255, 255, 255, 0.68);
+      }
+
+      .crate-slot canvas {
+        width: 28px;
+        height: 44px;
+        object-fit: contain;
+        display: block;
+      }
+
+      .pop-cart-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 6px 0;
+        border-bottom: 1px solid rgba(43, 16, 20, 0.1);
+        font-size: 13px;
+      }
+
+      .pop-cart-row:last-child {
+        border-bottom: 0;
+      }
+
+      .pop-mini-qty {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .pop-mini-btn {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: rgba(43, 16, 20, 0.1);
+        display: grid;
+        place-items: center;
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      .pop-mini-btn:hover {
+        background: var(--ink);
+        color: var(--cream);
+      }
+
+      .pop-preset-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-top: 8px;
+      }
+
+      .pop-preset-btn {
+        padding: 8px 10px;
+        border-radius: 99px;
+        border: 1.5px solid var(--ink);
+        font-weight: 800;
+        font-size: 12px;
+        text-align: center;
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+
+      .pop-preset-btn:hover {
+        background: var(--ink);
+        color: var(--cream);
+      }
+
+      .pop-primary-btn {
+        width: 100%;
+        margin-top: 10px;
+        padding: 12px 16px;
+        border-radius: 99px;
+        background: var(--ink);
+        color: var(--cream);
+        font-weight: 800;
+        font-size: 14px;
+        text-align: center;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+      }
+
+      .pop-primary-btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .pop-cart-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1.5px solid rgba(43, 16, 20, 0.18);
+        font-weight: 800;
+        font-size: 14px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .pop-strike {
+        text-decoration: line-through;
+        opacity: 0.5;
+        font-weight: 600;
+        margin-right: 6px;
+      }
+
+      .pop-save-note {
+        font-size: 11.5px;
+        font-weight: 700;
+        opacity: 0.78;
+        margin-top: 4px;
+      }
+
+      .pop-clear {
+        font-size: 12.5px;
+        font-weight: 800;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .chk-form {
+        display: grid;
+        gap: 8px;
+        margin-top: 8px;
+      }
+
+      .chk-input {
+        width: 100%;
+        padding: 10px 13px;
+        border-radius: 12px;
+        border: 1.5px solid rgba(43, 16, 20, 0.22);
+        background: rgba(255, 255, 255, 0.75);
+        font-size: 13.5px;
+        font-weight: 500;
+      }
+
+      .chk-back {
+        font-size: 12px;
+        font-weight: 800;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        margin-bottom: 6px;
+        display: inline-block;
+      }
+
+      .chk-done {
+        text-align: center;
+        padding: 10px 4px;
+      }
+
+      .chk-done h3 {
+        margin: 4px 0 6px;
+        font-size: 17px;
+        font-weight: 800;
+      }
+
+      .promo-box {
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px dashed rgba(43, 16, 20, 0.18);
+      }
+
+      .promo-row {
+        display: flex;
+        gap: 6px;
+      }
+
+      .promo-input {
+        flex: 1;
+        min-width: 0;
+        padding: 8px 12px;
+        border-radius: 99px;
+        border: 1.5px solid rgba(43, 16, 20, 0.22);
+        background: rgba(255, 255, 255, 0.75);
+        font-size: 12.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      .promo-apply {
+        padding: 8px 14px;
+        border-radius: 99px;
+        background: var(--ink);
+        color: var(--cream);
+        font-size: 12px;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+
+      .promo-hint {
+        margin-top: 5px;
+        font-size: 11px;
+        opacity: 0.72;
+      }
+
+      .promo-msg {
+        margin-top: 6px;
+        font-size: 11.5px;
+        font-weight: 800;
+      }
+
+      .promo-active-pill {
+        margin-top: 6px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 11px;
+        border-radius: 99px;
+        background: rgba(43, 16, 20, 0.1);
+        font-size: 11.5px;
+        font-weight: 800;
+      }
+
+      .stock-pill {
+        display: inline-block;
+        padding: 3px 9px;
+        border-radius: 99px;
+        background: rgba(43, 16, 20, 0.1);
+        font-size: 11px;
+        font-weight: 800;
+        margin-bottom: 8px;
+      }
+
+      .order-hist {
+        margin-top: 10px;
+        padding: 8px 10px;
+        border-radius: 12px;
+        background: rgba(43, 16, 20, 0.06);
+        font-size: 11.5px;
+        font-weight: 700;
+      }
+
+      .pop-sec-btn {
+        width: 100%;
+        margin-top: 8px;
+        padding: 9px 14px;
+        border-radius: 99px;
+        border: 1.5px solid var(--ink);
+        font-size: 12.5px;
+        font-weight: 800;
+        text-align: center;
+      }
+
+      .pop-sec-btn:hover {
+        background: var(--ink);
+        color: var(--cream);
+      }
+
+      .rev-summary {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: rgba(43, 16, 20, 0.06);
+        margin-bottom: 10px;
+      }
+
+      .rev-score {
+        font-size: 20px;
+        font-weight: 800;
+      }
+
+      .rev-list {
+        display: grid;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      .rev-card {
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.65);
+        border: 1px solid rgba(43, 16, 20, 0.1);
+        font-size: 12.5px;
+      }
+
+      .rev-card-top {
+        display: flex;
+        justify-content: space-between;
+        font-weight: 800;
+        font-size: 11.5px;
+        margin-bottom: 3px;
+      }
+
+      .rev-form {
+        display: grid;
+        gap: 7px;
+        padding-top: 10px;
+        border-top: 1px dashed rgba(43, 16, 20, 0.18);
+      }
+
+      .rev-select,
+      .rev-textarea {
+        width: 100%;
+        padding: 8px 12px;
+        border-radius: 12px;
+        border: 1.5px solid rgba(43, 16, 20, 0.22);
+        background: rgba(255, 255, 255, 0.78);
+        font-size: 12.5px;
+      }
+
+      .rev-textarea {
+        resize: vertical;
+        min-height: 54px;
+      }
+
+      /* Phone / portrait layout */
+      html.m .nav,
+      html.m .arr,
+      html.m .ing {
+        display: none;
+      }
+
+      html.m .logo {
+        left: 22px;
+        top: 20px;
+        width: 132px;
+        height: 36px;
+      }
+
+      html.m .lang-btn {
+        right: 172px;
+        top: 14px;
+        height: 46px;
+        padding: 0 12px;
+      }
+
+      html.m .sfx-btn {
+        right: 118px;
+        top: 14px;
+        width: 46px;
+        height: 46px;
+      }
+
+      html.m .mytin {
+        right: 20px;
+        top: 14px;
+        min-width: auto;
+        width: auto;
+        height: 46px;
+        padding: 0 12px 0 14px;
+        gap: 8px;
+      }
+
+      html.m .mytin-label {
+        font-size: 0;
+        position: absolute;
+        width: 0;
+        overflow: hidden;
+      }
+
+      html.m .label-row {
+        left: 24px;
+        top: 84px;
+        font-size: 10.5px;
+        gap: 10px;
+      }
+
+      html.m .desc-wrap {
+        left: 24px;
+        bottom: calc(158px + var(--sb, 0px));
+        width: 340px;
+      }
+
+      html.m .desc {
+        font-size: 14px;
+        line-height: 1.38;
+        min-height: 44px;
+      }
+
+      html.m .sel {
+        left: 20px;
+        bottom: calc(88px + var(--sb, 0px));
+        top: auto;
+        right: auto;
+        width: auto;
+        flex-direction: row;
+        gap: 8px;
+      }
+
+      html.m .sel-btn {
+        width: 52px;
+        height: 54px;
+        padding: 4px;
+      }
+
+      html.m .sel-dot {
+        left: 50%;
+        top: auto;
+        bottom: -7px;
+        transform: translateX(-50%) scale(0);
+      }
+
+      html.m .sel-btn.active .sel-dot {
+        transform: translateX(-50%) scale(1);
+      }
+
+      html.m .controls {
+        left: 24px;
+        right: 24px;
+        bottom: calc(20px + var(--sb, 0px));
+        gap: 12px;
+      }
+
+      html.m .qty-pill {
+        width: 118px;
+        height: 52px;
+        flex: 0 0 118px;
+        padding: 0 16px;
+      }
+
+      html.m .add-pill {
+        flex: 1;
+        height: 52px;
+        padding: 0 18px;
+        justify-content: center;
+      }
+
+      html.m .add-pill:hover {
+        background: var(--cream);
+        color: var(--ink);
+        transform: none;
+      }
+
+      html.m .add-pill:active {
+        transform: scale(0.96);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true"></div>
+    <div class="bg-flood" aria-hidden="true"></div>
+    <div class="paris-skyline" aria-hidden="true">
+      <svg viewBox="0 0 1440 180" preserveAspectRatio="none" fill="currentColor">
+        <path d="M0 180V128h36v-18h28v18h24V96h18V82h22v14h16v32h32v-22h42v22h34v-36h26v-14h18v14h24v36h38v-16h44v16h28V88h32v40h46v-20h34v20h40v-32h22v-14h18v14h24v32h36v-18h48v18h34v-26h28v26h42V104h26v24h44v-16h34v16h48v-22h28v22h32V98h18l8-24 6-26 4-24 3-18 3 18 4 24 6 26 8 24h18v30h28v-18h36v18h34v-26h30v26h44v-14h28v14h42v52H0z"/>
+        <path d="M1197 6h4l3 26c3 22 10 44 21 62l11 16h-15c-4-11-11-18-22-18s-18 7-22 18h-15l11-16c11-18 18-40 21-62l3-26z"/>
+      </svg>
+    </div>
+    <div class="grain" aria-hidden="true"></div>
+    <canvas class="vfx-canvas" aria-hidden="true"></canvas>
+    <div id="sb-probe" aria-hidden="true"></div>
+
+    <main class="stage">
+      <div class="art" aria-hidden="true">
+        <div class="art-box layer-aura">
+          <div class="px" data-d="4"><div class="fx"><div class="can-aura"></div></div></div>
+        </div>
+
+        <div class="art-box layer-shock">
+          <div class="px" data-d="8"><div class="fx"><div class="shock-ring"></div></div></div>
+        </div>
+
+        <div class="art-box layer-fruit">
+          <div class="px" data-d="18"><div class="fx"><div class="fl"></div></div></div>
+        </div>
+
+        <div class="art-box layer-splash">
+          <div class="px" data-d="6"><div class="fx"><div class="fl"></div></div></div>
+        </div>
+
+        <div class="art-box layer-drops"></div>
+
+        <div class="art-box layer-headline">
+          <div class="px" data-d="-5">
+            <h1 class="hl"></h1>
+          </div>
+        </div>
+
+        <div class="art-box layer-can">
+          <div class="px" data-d="12">
+            <div class="can-3d">
+              <div class="fx"></div>
+              <canvas class="cond-canvas" width="275" height="615"></canvas>
+              <div class="can-sheen"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="art-box layer-sticker">
+          <div class="px" data-d="22">
+            <div class="fx">
+              <div class="fl">
+                <svg class="sticker-svg" viewBox="-52 -52 104 104" aria-hidden="true">
+                  <polygon id="sticker-poly" fill="#3a0b10" />
+                </svg>
+                <div class="sticker-txt"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a class="logo" href="#top" aria-label="Ciao Energy">
+        <svg viewBox="0 0 216 56" fill="none" aria-hidden="true">
+          <text
+            x="2"
+            y="41"
+            fill="#fff5ea"
+            font-family="'Archivo', 'Arial Black', sans-serif"
+            font-style="italic"
+            font-weight="900"
+            font-size="45"
+            letter-spacing="-2.5"
+          >CIAO</text>
+          <text
+            x="119"
+            y="40"
+            fill="#2b1014"
+            font-family="'Archivo', 'Arial Black', sans-serif"
+            font-style="italic"
+            font-weight="900"
+            font-size="16"
+            letter-spacing="0.4"
+          >ENERGY</text>
+          <text
+            x="120"
+            y="21"
+            fill="#2b1014"
+            font-family="'DM Sans', system-ui, sans-serif"
+            font-weight="800"
+            font-size="9.5"
+            letter-spacing="1.2"
+          >250ML</text>
+        </svg>
+      </a>
+
+      <nav class="nav" aria-label="Navigation principale">
+        <a class="nav-link active" href="#flavours" data-nav="flavours">
+          <span data-nav-label="flavours">Saveurs</span>
+          <svg class="squiggle" viewBox="0 0 68 7" preserveAspectRatio="none" aria-hidden="true">
+            <path
+              d="M1 4c5-5 8 5 13 0s8 5 13 0 8 5 13 0 8 5 13 0 8 5 13 0"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+          </svg>
+        </a>
+        <a class="nav-link" href="#reviews" data-nav="reviews">
+          <span data-nav-label="reviews">Avis ★ 4.9</span>
+          <svg class="squiggle" viewBox="0 0 68 7" preserveAspectRatio="none" aria-hidden="true">
+            <path
+              d="M1 4c5-5 8 5 13 0s8 5 13 0 8 5 13 0 8 5 13 0 8 5 13 0"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+          </svg>
+        </a>
+        <a class="nav-link" href="#story" data-nav="story">
+          <span data-nav-label="story">Notre histoire</span>
+          <svg class="squiggle" viewBox="0 0 68 7" preserveAspectRatio="none" aria-hidden="true">
+            <path
+              d="M1 4c5-5 8 5 13 0s8 5 13 0 8 5 13 0 8 5 13 0 8 5 13 0"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+          </svg>
+        </a>
+        <a class="nav-link" href="#delivery" data-nav="delivery">
+          <span data-nav-label="delivery">Livraison</span>
+          <svg class="squiggle" viewBox="0 0 68 7" preserveAspectRatio="none" aria-hidden="true">
+            <path
+              d="M1 4c5-5 8 5 13 0s8 5 13 0 8 5 13 0 8 5 13 0 8 5 13 0"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+          </svg>
+        </a>
+      </nav>
+
+      <button class="lang-btn" type="button" aria-label="Switch language">FR</button>
+
+      <button class="sfx-btn" type="button" aria-label="Effets sonores activés" aria-pressed="true" title="Activer / couper les bulles">
+        <svg class="sfx-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+        </svg>
+        <svg class="sfx-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <line x1="22" y1="9" x2="16" y2="15" />
+          <line x1="16" y1="9" x2="22" y2="15" />
+        </svg>
+      </button>
+
+      <button class="mytin" type="button" aria-label="Mon pack">
+        <svg class="mytin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+          <path d="m3.3 7 8.7 5 8.7-5" />
+          <path d="M12 22V12" />
+        </svg>
+        <span class="mytin-label">Mon pack</span>
+        <span class="mytin-count">0</span>
+      </button>
+
+      <div class="label-row" role="button" tabindex="0" aria-label="Voir le profil du goût et les avis">
+        <svg class="label-star" viewBox="0 0 20 20" aria-hidden="true">
+          <polygon
+            fill="currentColor"
+            points="10,1 12.1,5.0 16.4,3.6 15.0,7.9 19,10 15.0,12.1 16.4,16.4 12.1,15.0 10,19 7.9,15.0 3.6,16.4 5.0,12.1 1,10 5.0,7.9 3.6,3.6 7.9,5.0"
+          />
+        </svg>
+        <span class="label-tag">250ML · #1 DES VENTES</span>
+        <span class="label-rule" aria-hidden="true"></span>
+        <span class="label-counter">01 / 04</span>
+      </div>
+
+      <div class="desc-wrap">
+        <p class="desc"></p>
+        <button class="ing" type="button">
+          <span class="ing-text">Ingrédients &amp; profil</span>
+          <span class="ing-plus" aria-hidden="true">+</span>
+        </button>
+      </div>
+
+      <div class="controls">
+        <div class="qty-pill">
+          <button class="qty-btn" type="button" data-d="-1" aria-label="Diminuer la quantité">−</button>
+          <span class="qty-val">1</span>
+          <button class="qty-btn" type="button" data-d="1" aria-label="Augmenter la quantité">+</button>
+        </div>
+        <button class="add-pill" type="button">
+          <span class="add-label">Ajouter au pack</span>
+          <span class="add-div" aria-hidden="true"></span>
+          <span class="add-price">2,50 €</span>
+        </button>
+      </div>
+
+      <button class="arr arr-up" type="button" aria-label="Previous flavour">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 19V5" />
+          <path d="m5 12 7-7 7 7" />
+        </svg>
+      </button>
+
+      <div class="sel" role="tablist" aria-label="Flavour selector"></div>
+
+      <button class="arr arr-down" type="button" aria-label="Next flavour">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 5v14" />
+          <path d="m19 12-7 7-7-7" />
+        </svg>
+      </button>
+    </main>
+
+    <div class="fly-layer" aria-hidden="true"></div>
+    <div class="popover" id="popover" role="dialog" aria-modal="false"></div>
+
+    <script>
+      (() => {
+        const PRICE = 2.5;
+        const FREE_SHIPPING_CANS = 6;
+        const CAN_MOUTH = { x: 890, y: 270 };
+
+        const DROPS_LAYOUT = [
+          [748, 305, 62, 62],
+          [660, 445, 76, 76],
+          [718, 535, 58, 58],
+          [556, 390, 82, 82],
+          [596, 268, 68, 68],
+          [462, 472, 74, 74],
+          [428, 326, 60, 60],
+          [326, 405, 72, 72],
+          [274, 286, 54, 54],
+          [176, 342, 66, 66],
+        ];
+
+        const STORAGE_KEY = "ciao_energy_v1";
+        const PROMO_CODES = {
+          CIAO10: { type: "pct", value: 0.1, fr: "−10% code CIAO10", en: "−10% code CIAO10" },
+          PARIS20: { type: "pct", value: 0.2, fr: "−20% code PARIS20", en: "−20% code PARIS20" },
+          ZERO: { type: "ship", value: 0, fr: "Livraison offerte", en: "Free delivery" },
+        };
+
+        const I18N = {
+          fr: {
+            nav: { flavours: "Saveurs", reviews: "Avis ★ 4.9", story: "Notre histoire", delivery: "Livraison" },
+            myPack: "Mon pack",
+            ingBtn: "Ingrédients & profil",
+            addToPack: "Ajouter au pack",
+            sweetness: "Douceur",
+            tartness: "Acidité",
+            iceChill: "Fraîcheur",
+            cmpTitle: "Comparatif 250ml",
+            cmpStd: "Standard",
+            cmpCal: "Calories",
+            cmpSugar: "Sucres ajoutés",
+            cmpLift: "Énergie",
+            cmpGuarana: "Guarana",
+            cmpTaurine: "Taurine",
+            caffeine: "Caféine",
+            caffeineVal: "80mg naturelle",
+            dietary: "Profil",
+            dietaryVal: "Vegan · Zéro sucre",
+            seeReviews: "Voir tous les avis ★ 4.9",
+            addOneBtn: (short, p) => `Ajouter ${short} — ${p}`,
+            packTitle: (n) => `Mon pack (${n} ${n === 1 ? "canette" : "canettes"})`,
+            oneTime: "Achat unique",
+            monthly: "Recharge mensuelle (−20%)",
+            needFree: (n) => `Plus que ${n} pour la livraison offerte & −10%`,
+            freeUnlocked: "Livraison réfrigérée offerte débloquée",
+            tierMonthly: "Recharge mensuelle (−20%)",
+            tier12: "Caisse 12 canettes (−20% + Bac à glaçons)",
+            tier6: "Caisse 6 canettes (−10% + Livraison offerte)",
+            emptyCrate: "Compose ton pack ci-dessous : 6 canettes = −10% + livraison réfrigérée offerte.",
+            discoveryBtn: "+ Pack Découverte (4)",
+            up6: (n) => `+${n} → Pack 6 (−10%)`,
+            up12: (n) => `+${n} → Pack 12 (−20%)`,
+            upCrate: "+6 Canettes (−10%)",
+            clearAll: "Tout vider",
+            youSave: (amt, label) => `Tu économises ${amt} (${label})`,
+            dispatchNote: "Expédié aujourd'hui · Livraison fraîche 24–48h",
+            checkoutBtn: (amt) => `Commande express · ${amt} →`,
+            promoPlaceholder: "Code promo (ex: CIAO10)",
+            promoApply: "Appliquer",
+            promoHint: "Codes actifs : CIAO10 (−10%) · PARIS20 (−20%) · ZERO (livraison offerte)",
+            promoInvalid: "Code non reconnu. Essaie CIAO10, PARIS20 ou ZERO.",
+            promoRemove: "Retirer",
+            chkTitle: (n) => `Commande express (${n} ${n === 1 ? "canette" : "canettes"})`,
+            backCrate: "← Retour au pack",
+            stdPack: "Pack Standard",
+            freeCold: "Livraison fraîche offerte",
+            plusShip: "+ 3,50 € livraison",
+            namePh: "Prénom et nom",
+            emailPh: "Email pour le suivi",
+            addrPh: "Adresse postale & ville",
+            confirmPay: (amt) => `Valider la commande · ${amt}`,
+            doneTitle: "Commande confirmée",
+            doneNo: (id) => `Commande #${id}`,
+            doneHead: "Ta caisse bien fraîche est réservée",
+            doneBody: "Expédition aujourd'hui depuis Paris en chaîne du froid. Livraison prévue sous 24–48h.",
+            keepExploring: "Continuer à explorer",
+            lastOrder: (id, amt) => `Dernière commande #${id} enregistrée (${amt})`,
+            stockLeft: (n) => `Stock édition limitée : plus que ${n} canettes`,
+            revTitle: "Avis clients vérifiés",
+            revSub: "3 850+ amateurs d'énergie naturelle",
+            revFormTitle: "Partage ton avis",
+            revNamePh: "Ton prénom (ex: Enzo B.)",
+            revCommentPh: "Ton ressenti sur ce goût...",
+            revSubmit: "Publier mon avis",
+            storyTitle: "Notre histoire",
+            storyBody: "Ciao Energy associe de vrais arômes de fruits du verger à la caféine naturelle et au guarana dans une canette 250ml. 35 kcal, 0g de sucre ajouté, zéro bullshit.",
+            delivTitle: "Livraison",
+            delivBody: "Expédition express réfrigérée en France & Europe (24–48h). Livraison offerte dès 6 canettes (−10%) ou avec le code ZERO.",
+          },
+          en: {
+            nav: { flavours: "Flavours", reviews: "Reviews ★ 4.9", story: "Our story", delivery: "Delivery" },
+            myPack: "My pack",
+            ingBtn: "Ingredients & taste profile",
+            addToPack: "Add to pack",
+            sweetness: "Sweetness",
+            tartness: "Tartness",
+            iceChill: "Ice Chill",
+            cmpTitle: "250ml Comparison",
+            cmpStd: "Standard",
+            cmpCal: "Calories",
+            cmpSugar: "Added Sugar",
+            cmpLift: "Energy Lift",
+            cmpGuarana: "Guarana",
+            cmpTaurine: "Taurine",
+            caffeine: "Caffeine",
+            caffeineVal: "80mg natural",
+            dietary: "Dietary",
+            dietaryVal: "Vegan · Zero Sugar",
+            seeReviews: "Read all reviews ★ 4.9",
+            addOneBtn: (short, p) => `Add ${short} — ${p}`,
+            packTitle: (n) => `My pack (${n} ${n === 1 ? "can" : "cans"})`,
+            oneTime: "One-time",
+            monthly: "Monthly Refill (−20%)",
+            needFree: (n) => `Add ${n} more for free delivery & −10%`,
+            freeUnlocked: "Free cold-chain delivery unlocked",
+            tierMonthly: "Monthly Refill (−20%)",
+            tier12: "12-Pack Crate (−20% + Ice Tray)",
+            tier6: "6-Pack Crate (−10% + Free Delivery)",
+            emptyCrate: "Build your crate below — 6 cans unlock 10% off + free chilled delivery.",
+            discoveryBtn: "+ Discovery 4-Pack",
+            up6: (n) => `+${n} to 6-Pack (−10%)`,
+            up12: (n) => `+${n} to 12-Pack (−20%)`,
+            upCrate: "+6 Crate (−10%)",
+            clearAll: "Clear all",
+            youSave: (amt, label) => `You save ${amt} (${label})`,
+            dispatchNote: "Dispatches today · 24–48h cold delivery",
+            checkoutBtn: (amt) => `Express checkout · ${amt} →`,
+            promoPlaceholder: "Promo code (e.g. CIAO10)",
+            promoApply: "Apply",
+            promoHint: "Active codes: CIAO10 (−10%) · PARIS20 (−20%) · ZERO (free shipping)",
+            promoInvalid: "Invalid code. Try CIAO10, PARIS20 or ZERO.",
+            promoRemove: "Remove",
+            chkTitle: (n) => `Express checkout (${n} ${n === 1 ? "can" : "cans"})`,
+            backCrate: "← Back to crate",
+            stdPack: "Standard Pack",
+            freeCold: "Free cold delivery",
+            plusShip: "+ €3.50 delivery",
+            namePh: "Full name",
+            emailPh: "Email for tracking",
+            addrPh: "Street address & city",
+            confirmPay: (amt) => `Confirm order · ${amt}`,
+            doneTitle: "Order confirmed",
+            doneNo: (id) => `Order #${id}`,
+            doneHead: "Your chilled crate is locked in",
+            doneBody: "Dispatches today from Paris via cold-chain express. Expected arrival in 24–48h.",
+            keepExploring: "Keep exploring flavours",
+            lastOrder: (id, amt) => `Latest order #${id} saved (${amt})`,
+            stockLeft: (n) => `Limited drop stock: only ${n} cans left`,
+            revTitle: "Verified Fan Reviews",
+            revSub: "3,850+ natural energy fans",
+            revFormTitle: "Leave a review",
+            revNamePh: "Your name (e.g. Enzo B.)",
+            revCommentPh: "How did it taste ice-cold?",
+            revSubmit: "Post review",
+            storyTitle: "Our story",
+            storyBody: "Ciao Energy pairs real French orchard fruit notes with natural caffeine and guarana in a sleek 250ml can. 35 kcal, 0g added sugar, zero bullshit.",
+            delivTitle: "Delivery",
+            delivBody: "Cold-chain express shipping across France & Europe (24–48h). Free delivery on 6-packs (−10%) or with code ZERO.",
+          },
+        };
+
+        const DEFAULT_REVIEWS = [
+          { name: "Camille L.", rating: 5, flavour: "Abricot Framboise", fr: "Goût de vrai fruit bien frais, zéro arrière-goût chimique.", en: "Tastes like real chilled fruit with zero chemical aftertaste." },
+          { name: "Hugo D.", rating: 5, flavour: "Double Litchi", fr: "Meilleure saveur energy drink du marché — j'ai pris un pack de 12.", en: "Best energy drink flavour out there — stocked a 12-pack." },
+          { name: "Théo M.", rating: 5, flavour: "Pêche Blanche", fr: "A remplacé mon café glacé de 15h sans coup de barre.", en: "Replaced my 3PM iced coffee with zero crash." },
+          { name: "Léa R.", rating: 5, flavour: "Pomme Rhubarbe", fr: "Vif, acidulé et ultra rafraîchissant sorti du frigo.", en: "Sharp, crisp, and actually refreshing ice-cold." },
+        ];
+
+        const FLAVOURS = [
+          {
+            id: "abricot-framboise",
+            name: "Goût Abricot Framboise",
+            short: "Abricot Framboise",
+            hdUrl: "/src/assets/images/ciao_abricot_framboise_1797266078739.jpg",
+            fruitUrl: "/src/assets/images/fruit_abricot_framboise_1797266955615.jpg",
+            lines: ["ABRICOT", "FRAMBOISE"],
+            c1: "#ffc2d1",
+            c2: "#d93860",
+            glow: "#ff99b8",
+            hlColor: "#fff5ea",
+            splashColors: ["#ff6b8b", "#b81d48", "#ff9bb0"],
+            dropColors: ["#ff8da4", "#ffca7a", "#ffffff"],
+            sticker: ["FAIBLE", "KCAL"],
+            profile: { sweet: 74, tart: 82, chill: 90 },
+            fr: {
+              tag: "250ML · #1 DES VENTES",
+              badge: "#1 des ventes · 4.9 ★ (1 240+)",
+              occasion: "Boost frais 15h",
+              quote: "« Goût de vrai fruit bien frais, zéro arrière-goût chimique. » — Camille L.",
+              desc: "Abricot velouté et framboise acidulée avec caféine naturelle & guarana. 250ml, faible en calories, zero bullshit.",
+              ingredients: "Eau gazéifiée, jus d'abricot et de framboise à base de concentré, extrait de guarana, caféine naturelle (80mg), vitamines B3, B5, B6, B12, acide citrique.",
+              kcal: "35 kcal / canette",
+            },
+            en: {
+              tag: "250ML · #1 BEST SELLER",
+              badge: "#1 Best Seller · 4.9 ★ (1,240+)",
+              occasion: "3PM Cold Lift",
+              quote: "“Tastes like real chilled fruit with zero chemical aftertaste.” — Camille L.",
+              desc: "Velvety apricot meets sharp raspberry with natural caffeine & guarana. 250ml, low calorie, zero bullshit.",
+              ingredients: "Carbonated water, apricot & raspberry juices from concentrate, guarana extract, natural caffeine (80mg), vitamins B3, B5, B6, B12, citric acid.",
+              kcal: "35 kcal / can",
+            },
+          },
+          {
+            id: "peche-blanche",
+            name: "Goût Pêche Blanche",
+            short: "Pêche Blanche",
+            hdUrl: "/src/assets/images/ciao_peche_blanche_1797266079272.jpg",
+            fruitUrl: "/src/assets/images/fruit_peche_blanche_1797266958340.jpg",
+            lines: ["PÊCHE", "BLANCHE"],
+            c1: "#ffe2b8",
+            c2: "#f27c32",
+            glow: "#ffc97a",
+            hlColor: "#fff8ee",
+            splashColors: ["#ffaa4c", "#d95216", "#ffd39c"],
+            dropColors: ["#ffbe73", "#ff7a33", "#ffffff"],
+            sticker: ["GUARANA", "BOOST"],
+            profile: { sweet: 82, tart: 54, chill: 86 },
+            fr: {
+              tag: "250ML · ZERO BULLSHIT",
+              badge: "Favori du matin · 4.8 ★ (890+)",
+              occasion: "Focus Matin",
+              quote: "« A remplacé mon café glacé de 15h sans coup de barre. » — Théo M.",
+              desc: "Pêche blanche gorgée de soleil chargée au guarana et caféine naturelle. 250ml, faible en calories, zero bullshit.",
+              ingredients: "Eau gazéifiée, purée et jus de pêche blanche à base de concentré, extrait de guarana, caféine naturelle (80mg), vitamines B3, B5, B6, B12.",
+              kcal: "35 kcal / canette",
+            },
+            en: {
+              tag: "250ML · ZERO BULLSHIT",
+              badge: "Morning Favourite · 4.8 ★ (890+)",
+              occasion: "Morning Focus",
+              quote: "“Replaced my afternoon iced coffee completely.” — Théo M.",
+              desc: "Sun-warmed white peach charged with guarana and natural caffeine. 250ml, low calorie, zero bullshit.",
+              ingredients: "Carbonated water, white peach puree & juice from concentrate, guarana extract, natural caffeine (80mg), vitamins B3, B5, B6, B12, ascorbic acid.",
+              kcal: "35 kcal / can",
+            },
+          },
+          {
+            id: "pomme-rhubarbe",
+            name: "Goût Pomme Rhubarbe",
+            short: "Pomme Rhubarbe",
+            hdUrl: "/src/assets/images/ciao_pomme_rhubarbe_1797266079129.jpg",
+            fruitUrl: "/src/assets/images/fruit_pomme_rhubarbe_1797266958093.jpg",
+            lines: ["POMME", "RHUBARBE"],
+            c1: "#f7c4f0",
+            c2: "#b83296",
+            glow: "#ff9ee8",
+            hlColor: "#fff5ea",
+            splashColors: ["#f06bd1", "#8c1c74", "#ffb5ee"],
+            dropColors: ["#ff8ce6", "#b8f28c", "#ffffff"],
+            sticker: ["ULTRA", "VIF"],
+            profile: { sweet: 58, tart: 92, chill: 94 },
+            fr: {
+              tag: "250ML · ZERO BULLSHIT",
+              badge: "Extra Croquant · 4.9 ★ (640+)",
+              occasion: "Avant Training",
+              quote: "« Vif, acidulé et ultra rafraîchissant sorti du frigo. » — Léa R.",
+              desc: "Pomme croquante du verger et rhubarbe rose acidulée boostées au guarana. 250ml, faible en calories, zero bullshit.",
+              ingredients: "Eau gazéifiée, extraits de pomme verte et rhubarbe rose, extrait de guarana, caféine naturelle (80mg), vitamines B3, B5, B6, B12, acide malique.",
+              kcal: "33 kcal / canette",
+            },
+            en: {
+              tag: "250ML · ZERO BULLSHIT",
+              badge: "Extra Crisp · 4.9 ★ (640+)",
+              occasion: "Pre-Workout Snap",
+              quote: "“Sharp, crisp, and actually refreshing ice-cold.” — Léa R.",
+              desc: "Crisp orchard apple and tangy pink rhubarb powered by guarana. 250ml, low calorie, zero bullshit.",
+              ingredients: "Carbonated water, crisp apple & pink rhubarb extracts, guarana extract, natural caffeine (80mg), vitamins B3, B5, B6, B12, malic acid.",
+              kcal: "33 kcal / can",
+            },
+          },
+          {
+            id: "double-litchi",
+            name: "Goût Double Litchi",
+            short: "Double Litchi",
+            hdUrl: "/assets/aistudio/ciao-energy-double-litchi-boite-25cl_f4a8d733.jpg",
+            fruitUrl: "/src/assets/images/fruit_double_litchi_1797266958272.jpg",
+            lines: ["DOUBLE", "LITCHI"],
+            c1: "#d8ccff",
+            c2: "#5f3cc4",
+            glow: "#c4b0ff",
+            hlColor: "#fff5ea",
+            splashColors: ["#9b7cff", "#3d2299", "#d6c7ff"],
+            dropColors: ["#bba6ff", "#ff8fe5", "#ffffff"],
+            sticker: ["DOUBLE", "LITCHI"],
+            profile: { sweet: 86, tart: 64, chill: 92 },
+            fr: {
+              tag: "250ML · ÉDITION LIMITÉE",
+              badge: "Édition Limitée · 4.9 ★ (1 080+)",
+              occasion: "Session Soirée",
+              quote: "« Meilleure saveur energy drink du marché — j'ai pris un pack de 12. » — Hugo D.",
+              desc: "Double litchi floral pressé à froid avec caféine naturelle & guarana. 250ml, faible en calories, zero bullshit.",
+              ingredients: "Eau gazéifiée, jus de litchi à base de concentré, extrait de guarana, caféine naturelle (80mg), vitamines B3, B5, B6, B12, acide citrique.",
+              kcal: "35 kcal / canette",
+            },
+            en: {
+              tag: "250ML · LIMITED DROP",
+              badge: "Limited Drop · 4.9 ★ (1,080+)",
+              occasion: "Evening Mixer",
+              quote: "“Best energy drink flavour out there — stocked a 12-pack.” — Hugo D.",
+              desc: "Floral double lychee with cold-pressed lift from caffeine & guarana. 250ml, low calorie, zero bullshit.",
+              ingredients: "Carbonated water, double lychee juice from concentrate, guarana extract, natural caffeine (80mg), vitamins B3, B5, B6, B12, citric acid.",
+              kcal: "35 kcal / can",
+            },
+          },
+        ];
+
+        // DOM references
+        const root = document.documentElement;
+        const stage = document.querySelector(".stage");
+        const artEl = document.querySelector(".art");
+        const bgEl = document.querySelector(".bg");
+        const bgFloodEl = document.querySelector(".bg-flood");
+        const skylineEl = document.querySelector(".paris-skyline");
+        const vfxCanvas = document.querySelector(".vfx-canvas");
+        const vfxCtx = vfxCanvas.getContext("2d");
+        const sbProbe = document.getElementById("sb-probe");
+        const navEl = document.querySelector(".nav");
+        const logoEl = document.querySelector(".logo");
+
+        const auraEl = document.querySelector(".can-aura");
+        const shockRingEl = document.querySelector(".shock-ring");
+
+        const fruitBoxEl = document.querySelector(".layer-fruit");
+        const fruitFx = fruitBoxEl.querySelector(".fx");
+        const fruitFl = fruitBoxEl.querySelector(".fl");
+
+        const splashBoxEl = document.querySelector(".layer-splash");
+        const splashFx = splashBoxEl.querySelector(".fx");
+        const splashFl = splashBoxEl.querySelector(".fl");
+
+        const dropsWrap = document.querySelector(".layer-drops");
+
+        const headlineBoxEl = document.querySelector(".layer-headline");
+        const hlEl = document.querySelector(".hl");
+
+        const canBoxEl = document.querySelector(".layer-can");
+        const can3dEl = canBoxEl.querySelector(".can-3d");
+        const canFx = canBoxEl.querySelector(".fx");
+        const condCanvas = canBoxEl.querySelector(".cond-canvas");
+        const condCtx = condCanvas.getContext("2d");
+        const canSheenEl = canBoxEl.querySelector(".can-sheen");
+
+        const stickerBoxEl = document.querySelector(".layer-sticker");
+        const stickerFx = stickerBoxEl.querySelector(".fx");
+        const stickerFl = stickerBoxEl.querySelector(".fl");
+        const stickerTxt = document.querySelector(".sticker-txt");
+        const stickerPoly = document.getElementById("sticker-poly");
+
+        const labelRowEl = document.querySelector(".label-row");
+        const labelTagEl = document.querySelector(".label-tag");
+        const descEl = document.querySelector(".desc");
+        const ingTextEl = document.querySelector(".ing-text");
+        const counterEl = document.querySelector(".label-counter");
+        const selEl = document.querySelector(".sel");
+        const arrUp = document.querySelector(".arr-up");
+        const arrDown = document.querySelector(".arr-down");
+        const qtyValEl = document.querySelector(".qty-val");
+        const addBtn = document.querySelector(".add-pill");
+        const addLabelEl = addBtn.querySelector(".add-label");
+        const addPriceEl = document.querySelector(".add-price");
+        const langBtn = document.querySelector(".lang-btn");
+        const sfxBtn = document.querySelector(".sfx-btn");
+        const sfxIconOn = sfxBtn.querySelector(".sfx-icon-on");
+        const sfxIconOff = sfxBtn.querySelector(".sfx-icon-off");
+        const myTinBtn = document.querySelector(".mytin");
+        const myTinLabelEl = document.querySelector(".mytin-label");
+        const myTinCountEl = document.querySelector(".mytin-count");
+        const ingBtn = document.querySelector(".ing");
+        const flyLayer = document.querySelector(".fly-layer");
+        const popoverEl = document.getElementById("popover");
+
+        // --- Web Audio Synthesizer ---
+        let audioCtx = null;
+        let noiseBuf = null;
+        let soundEnabled = true;
+
+        function ensureAudio() {
+          if (!soundEnabled) return null;
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          if (!audioCtx) {
+            audioCtx = new Ctx();
+            const len = audioCtx.sampleRate * 1.2;
+            noiseBuf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+            const ch = noiseBuf.getChannelData(0);
+            for (let i = 0; i < len; i++) {
+              ch[i] = Math.random() * 2 - 1;
+            }
+          }
+          if (audioCtx.state === "suspended") {
+            audioCtx.resume().catch(() => {});
+          }
+          return audioCtx;
+        }
+
+        function playCanCrack() {
+          const ctx = ensureAudio();
+          if (!ctx || !noiseBuf) return;
+          const now = ctx.currentTime;
+
+          const snapOsc = ctx.createOscillator();
+          const snapGain = ctx.createGain();
+          snapOsc.type = "triangle";
+          snapOsc.frequency.setValueAtTime(1600, now);
+          snapOsc.frequency.exponentialRampToValueAtTime(220, now + 0.045);
+          snapGain.gain.setValueAtTime(0.18, now);
+          snapGain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+          snapOsc.connect(snapGain).connect(ctx.destination);
+          snapOsc.start(now);
+          snapOsc.stop(now + 0.055);
+
+          const fizz = ctx.createBufferSource();
+          fizz.buffer = noiseBuf;
+          const bp = ctx.createBiquadFilter();
+          bp.type = "bandpass";
+          bp.frequency.setValueAtTime(5400, now);
+          bp.frequency.exponentialRampToValueAtTime(2800, now + 0.42);
+          bp.Q.value = 1.2;
+          const fizzGain = ctx.createGain();
+          fizzGain.gain.setValueAtTime(0.001, now);
+          fizzGain.gain.linearRampToValueAtTime(0.16, now + 0.02);
+          fizzGain.gain.exponentialRampToValueAtTime(0.001, now + 0.44);
+          fizz.connect(bp).connect(fizzGain).connect(ctx.destination);
+          fizz.start(now);
+          fizz.stop(now + 0.46);
+        }
+
+        function playFlavourWhoosh() {
+          const ctx = ensureAudio();
+          if (!ctx || !noiseBuf) return;
+          const now = ctx.currentTime;
+
+          const src = ctx.createBufferSource();
+          src.buffer = noiseBuf;
+          const lp = ctx.createBiquadFilter();
+          lp.type = "bandpass";
+          lp.frequency.setValueAtTime(340, now);
+          lp.frequency.exponentialRampToValueAtTime(2200, now + 0.24);
+          lp.frequency.exponentialRampToValueAtTime(520, now + 0.56);
+          lp.Q.value = 2.0;
+
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.12, now + 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
+          src.connect(lp).connect(gain).connect(ctx.destination);
+          src.start(now);
+          src.stop(now + 0.6);
+        }
+
+        function playBubblePop(pitch = 480) {
+          const ctx = ensureAudio();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(pitch, now);
+          osc.frequency.exponentialRampToValueAtTime(pitch * 2.1, now + 0.055);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.065);
+        }
+
+        sfxBtn.addEventListener("click", () => {
+          soundEnabled = !soundEnabled;
+          sfxBtn.classList.toggle("muted", !soundEnabled);
+          sfxBtn.setAttribute("aria-pressed", soundEnabled ? "true" : "false");
+          sfxBtn.setAttribute("aria-label", soundEnabled ? "Sound effects on" : "Sound effects muted");
+          sfxIconOn.style.display = soundEnabled ? "block" : "none";
+          sfxIconOff.style.display = soundEnabled ? "none" : "block";
+          if (soundEnabled) playBubblePop(540);
+        });
+
+        // Starburst polygon
+        {
+          const pts = [];
+          for (let i = 0; i < 32; i++) {
+            const a = (i * Math.PI * 2) / 32 - Math.PI / 2;
+            const r = i % 2 === 0 ? 51 : 43;
+            pts.push(`${(Math.cos(a) * r).toFixed(2)},${(Math.sin(a) * r).toFixed(2)}`);
+          }
+          stickerPoly.setAttribute("points", pts.join(" "));
+        }
+
+        // Dynamic multi-plane studio splash SVG
+        function makeSplashSvg(colors) {
+          const [cMain, cDeep, cLight] = colors;
+          const uid = Math.random().toString(36).slice(2, 7);
+          const wrap = document.createElement("div");
+          wrap.style.width = "100%";
+          wrap.style.height = "100%";
+          wrap.innerHTML = `
+            <svg viewBox="0 0 930 565" fill="none" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="spA-${uid}" x1="900" y1="260" x2="40" y2="380" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="${cDeep}" stop-opacity="0.96"/>
+                  <stop offset="48%" stop-color="${cMain}" stop-opacity="0.92"/>
+                  <stop offset="100%" stop-color="${cLight}" stop-opacity="0.82"/>
+                </linearGradient>
+                <linearGradient id="spB-${uid}" x1="880" y1="220" x2="120" y2="340" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="${cLight}" stop-opacity="0.88"/>
+                  <stop offset="100%" stop-color="${cMain}" stop-opacity="0.45"/>
+                </linearGradient>
+                <linearGradient id="spC-${uid}" x1="890" y1="250" x2="200" y2="410" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#fff5ea" stop-opacity="0.52"/>
+                  <stop offset="100%" stop-color="${cLight}" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path d="M905 268c-46-48-132-84-224-52-58 20-84-22-146-12-72 11-116 54-198 34-68-17-120-72-194-48-56 18-92 66-135 88 26 24 72 18 118 28-46 28-92 42-122 86 58-12 118-32 182-12-34 32-82 62-104 106 62-28 114-62 178-54 64 8 92 64 166 56 84-9 124-66 198-62 66 4 114 54 186 46 56-6 96-54 105-98 7-35-10-80-10-114z" fill="url(#spA-${uid})"/>
+              <path d="M882 282c-64-32-136-38-206-12-62 23-112-8-176 8-76 19-128 56-206 38-58-13-114-48-168-30 48 16 96 42 152 38-42 22-72 44-96 72 52-14 102-22 156-2 48 18 92 44 152 32 72-14 116-58 188-52 62 5 112 36 164 22 44-12 66-58 40-114z" fill="url(#spB-${uid})"/>
+              <path d="M868 250c-78-28-168-22-246 8-68 26-146-4-218 18-78 24-138 56-214 38" stroke="url(#spC-${uid})" stroke-width="14" stroke-linecap="round"/>
+              <path d="M845 256c-82-22-164-8-236 24M680 356c-88 26-178 14-264-12M476 234c-64 8-122 36-176 22" stroke="#fff5ea" stroke-opacity="0.54" stroke-width="6" stroke-linecap="round"/>
+              <path d="M775 210c-54-16-108-12-158 6M575 415c-66 18-132 10-192-12" stroke="#fff5ea" stroke-opacity="0.4" stroke-width="3" stroke-linecap="round" stroke-dasharray="16 14"/>
+              <circle cx="122" cy="186" r="14" fill="${cLight}" fill-opacity="0.88"/>
+              <circle cx="88" cy="242" r="8" fill="#fff5ea" fill-opacity="0.72"/>
+              <circle cx="242" cy="492" r="11" fill="${cMain}" fill-opacity="0.85"/>
+              <circle cx="388" cy="172" r="10" fill="${cLight}" fill-opacity="0.82"/>
+              <circle cx="520" cy="498" r="15" fill="${cDeep}" fill-opacity="0.78"/>
+              <circle cx="640" cy="152" r="9" fill="#fff5ea" fill-opacity="0.75"/>
+              <circle cx="164" cy="436" r="6" fill="#fff5ea" fill-opacity="0.82"/>
+              <circle cx="718" cy="174" r="12" fill="${cLight}" fill-opacity="0.75"/>
+            </svg>
+          `;
+          return wrap.firstElementChild;
+        }
+
+        function makeFruitSvg(idx) {
+          const wrap = document.createElement("div");
+          wrap.style.width = "100%";
+          wrap.style.height = "100%";
+          if (idx === 0) {
+            wrap.innerHTML = `
+              <svg viewBox="0 0 220 220" fill="none" aria-hidden="true">
+                <defs>
+                  <radialGradient id="aprG" cx="38%" cy="32%" r="65%">
+                    <stop offset="0%" stop-color="#ffd28a"/>
+                    <stop offset="55%" stop-color="#ff8547"/>
+                    <stop offset="100%" stop-color="#d63d2d"/>
+                  </radialGradient>
+                </defs>
+                <path d="M128 36c14-18 42-22 52-8-6 20-26 32-48 26-4-4-6-11-4-18z" fill="#3c9c5e"/>
+                <circle cx="116" cy="96" r="58" fill="url(#aprG)"/>
+                <path d="M116 42c-16 26-16 82 0 110" stroke="#c83324" stroke-opacity="0.35" stroke-width="4" stroke-linecap="round"/>
+                <g transform="translate(52,110)">
+                  <circle cx="34" cy="22" r="16" fill="#d91c4e"/>
+                  <circle cx="54" cy="22" r="16" fill="#ef2b5e"/>
+                  <circle cx="22" cy="40" r="16" fill="#c21242"/>
+                  <circle cx="44" cy="40" r="17" fill="#ff4778"/>
+                  <circle cx="64" cy="40" r="16" fill="#d91c4e"/>
+                  <circle cx="34" cy="58" r="16" fill="#c21242"/>
+                  <circle cx="54" cy="58" r="16" fill="#ef2b5e"/>
+                  <circle cx="44" cy="26" r="5" fill="#ffb8cb" fill-opacity="0.65"/>
+                </g>
+              </svg>`;
+          } else if (idx === 1) {
+            wrap.innerHTML = `
+              <svg viewBox="0 0 220 220" fill="none" aria-hidden="true">
+                <defs>
+                  <radialGradient id="pchG" cx="35%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#fff4e4"/>
+                    <stop offset="48%" stop-color="#ffb591"/>
+                    <stop offset="100%" stop-color="#e84d2e"/>
+                  </radialGradient>
+                </defs>
+                <path d="M122 44c22-24 54-24 64-4-12 24-38 34-62 24-4-5-5-13-2-20z" fill="#3a9b60"/>
+                <path d="M112 52c44 0 74 34 70 78-4 40-38 70-70 72-32-2-66-32-70-72-4-44 26-78 70-78z" fill="url(#pchG)"/>
+                <path d="M112 54c-14 34-14 96 0 144" stroke="#d43d22" stroke-opacity="0.32" stroke-width="5" stroke-linecap="round"/>
+                <ellipse cx="86" cy="92" rx="14" ry="24" transform="rotate(-22 86 92)" fill="#ffffff" fill-opacity="0.42"/>
+              </svg>`;
+          } else if (idx === 2) {
+            wrap.innerHTML = `
+              <svg viewBox="0 0 220 220" fill="none" aria-hidden="true">
+                <defs>
+                  <radialGradient id="appG" cx="35%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#dfff9e"/>
+                    <stop offset="60%" stop-color="#69cf5c"/>
+                    <stop offset="100%" stop-color="#2c8a3e"/>
+                  </radialGradient>
+                </defs>
+                <rect x="34" y="42" width="26" height="148" rx="13" transform="rotate(-18 47 116)" fill="#e83d7f"/>
+                <rect x="42" y="48" width="6" height="134" rx="3" transform="rotate(-18 47 116)" fill="#ff9ac4" fill-opacity="0.55"/>
+                <path d="M128 52c26-2 52 18 52 54 0 46-32 82-56 82-12 0-16-6-22-6s-10 6-22 6c-24 0-52-36-52-82 0-36 24-56 50-54 12 1 18 8 24 8s12-7 26-8z" fill="url(#appG)" transform="translate(24,8) scale(0.88)"/>
+                <path d="M126 36c6-16 26-22 38-14-6 14-20 22-38 14z" fill="#3ca35c"/>
+                <ellipse cx="102" cy="94" rx="11" ry="20" transform="rotate(-18 102 94)" fill="#ffffff" fill-opacity="0.45"/>
+              </svg>`;
+          } else {
+            wrap.innerHTML = `
+              <svg viewBox="0 0 220 220" fill="none" aria-hidden="true">
+                <defs>
+                  <radialGradient id="lyA" cx="35%" cy="32%" r="70%">
+                    <stop offset="0%" stop-color="#ff79b0"/>
+                    <stop offset="65%" stop-color="#c41e65"/>
+                    <stop offset="100%" stop-color="#6b103f"/>
+                  </radialGradient>
+                  <radialGradient id="lyB" cx="38%" cy="32%" r="70%">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="65%" stop-color="#f2e6ff"/>
+                    <stop offset="100%" stop-color="#c8b3f5"/>
+                  </radialGradient>
+                </defs>
+                <circle cx="88" cy="100" r="54" fill="url(#lyA)"/>
+                <circle cx="72" cy="84" r="5" fill="#ffa3c8" fill-opacity="0.55"/>
+                <circle cx="96" cy="76" r="5" fill="#ffa3c8" fill-opacity="0.55"/>
+                <circle cx="64" cy="112" r="5" fill="#ffa3c8" fill-opacity="0.55"/>
+                <circle cx="144" cy="128" r="46" fill="url(#lyB)"/>
+                <ellipse cx="146" cy="128" rx="18" ry="22" fill="#471d36"/>
+                <ellipse cx="128" cy="108" rx="10" ry="14" transform="rotate(-24 128 108)" fill="#ffffff" fill-opacity="0.8"/>
+              </svg>`;
+          }
+          return wrap.firstElementChild;
+        }
+
+        function makeDropSvg(index, colors) {
+          const [c1, c2, c3] = colors;
+          const wrap = document.createElement("div");
+          wrap.style.width = "100%";
+          wrap.style.height = "100%";
+          const kind = index % 4;
+          if (kind === 0) {
+            wrap.innerHTML = `
+              <svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                <g transform="rotate(${((index * 19) % 36) - 18} 40 40)">
+                  <rect x="12" y="12" width="56" height="56" rx="14" fill="${c3}" fill-opacity="0.38" stroke="#ffffff" stroke-opacity="0.82" stroke-width="2.2"/>
+                  <path d="M18 22c0-3 3-6 6-6h26L22 50V22z" fill="#ffffff" fill-opacity="0.48"/>
+                  <path d="M36 58h20c3 0 6-3 6-6V32" stroke="${c1}" stroke-opacity="0.65" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="50" cy="50" r="4.5" fill="#ffffff" fill-opacity="0.78"/>
+                </g>
+              </svg>`;
+          } else if (kind === 1) {
+            wrap.innerHTML = `
+              <svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                <circle cx="40" cy="40" r="24" fill="${c1}" fill-opacity="0.9"/>
+                <circle cx="40" cy="40" r="24" stroke="${c3}" stroke-opacity="0.75" stroke-width="2.2"/>
+                <ellipse cx="32" cy="30" rx="7" ry="11" transform="rotate(-28 32 30)" fill="#ffffff" fill-opacity="0.78"/>
+                <circle cx="49" cy="49" r="3.5" fill="#ffffff" fill-opacity="0.6"/>
+              </svg>`;
+          } else if (kind === 2) {
+            wrap.innerHTML = `
+              <svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                <circle cx="40" cy="40" r="26" fill="${c2}" fill-opacity="0.22"/>
+                <path d="M44 12L21 44h16l-5 24 27-34H42l2-22z" fill="#fff5ea" stroke="${c1}" stroke-width="2.2" stroke-linejoin="round"/>
+              </svg>`;
+          } else {
+            wrap.innerHTML = `
+              <svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                <circle cx="40" cy="40" r="19" fill="${c2}" fill-opacity="0.78" stroke="#ffffff" stroke-opacity="0.82" stroke-width="2"/>
+                <circle cx="33" cy="32" r="5.5" fill="#ffffff" fill-opacity="0.85"/>
+                <circle cx="60" cy="21" r="7.5" fill="${c3}" fill-opacity="0.88"/>
+                <circle cx="19" cy="57" r="5.5" fill="${c1}" fill-opacity="0.92"/>
+              </svg>`;
+          }
+          return wrap.firstElementChild;
+        }
+
+        // Build 10 burst drop slots
+        const dropSlots = DROPS_LAYOUT.map(([x, y, w, h], i) => {
+          const box = document.createElement("div");
+          box.className = "art-box drop-box";
+          box.style.left = x + "px";
+          box.style.top = y + "px";
+          box.style.width = w + "px";
+          box.style.height = h + "px";
+
+          const px = document.createElement("div");
+          px.className = "px";
+          px.dataset.d = String(10 + i * 2.6);
+
+          const fx = document.createElement("div");
+          fx.className = "fx";
+
+          const fl = document.createElement("div");
+          fl.className = "fl";
+
+          fx.appendChild(fl);
+          px.appendChild(fx);
+          box.appendChild(px);
+          dropsWrap.appendChild(box);
+
+          const cx = x + w / 2;
+          const cy = y + h / 2;
+          return {
+            box,
+            px,
+            fx,
+            fl,
+            dx: CAN_MOUTH.x - cx,
+            dy: CAN_MOUTH.y - cy,
+            amp: 5 + (i % 3) * 2.5,
+            rot: 7,
+            phase: i * 1.7,
+            speed: 0.7 + (i % 4) * 0.13,
+          };
+        });
+
+        // Build right-edge flavour selector buttons
+        const selButtons = FLAVOURS.map((f, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "sel-btn" + (i === 0 ? " active" : "");
+          btn.setAttribute("role", "tab");
+          btn.setAttribute("aria-selected", i === 0 ? "true" : "false");
+          btn.setAttribute("aria-label", f.name);
+
+          const dot = document.createElement("span");
+          dot.className = "sel-dot";
+          dot.setAttribute("aria-hidden", "true");
+
+          const canWrap = document.createElement("span");
+          canWrap.className = "sel-can";
+
+          btn.appendChild(dot);
+          btn.appendChild(canWrap);
+          selEl.appendChild(btn);
+
+          btn.addEventListener("click", () => selectFlavour(i));
+          return { btn, canWrap };
+        });
+
+        // Persisted state + Pricing
+        function escHtml(str) {
+          return String(str).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+        }
+
+        function loadSavedState() {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            return raw ? JSON.parse(raw) : {};
+          } catch (_) {
+            return {};
+          }
+        }
+
+        const saved = loadSavedState();
+        let lang = saved.lang === "en" ? "en" : "fr";
+        let currentIdx = 0;
+        let qty = 1;
+        let isMonthly = Boolean(saved.isMonthly);
+        let promoCode = typeof saved.promoCode === "string" && PROMO_CODES[saved.promoCode] ? saved.promoCode : "";
+        let promoError = "";
+        let limitedStock = typeof saved.limitedStock === "number" ? Math.max(2, saved.limitedStock) : 18;
+        let cartView = "crate"; // 'crate' | 'checkout' | 'confirmed'
+        let lastOrderId = "";
+        const cartCounts = Array.isArray(saved.cartCounts) && saved.cartCounts.length === 4 ? saved.cartCounts.map((n) => Math.max(0, Number(n) || 0)) : [0, 0, 0, 0];
+        let packTotal = cartCounts.reduce((a, b) => a + b, 0);
+        const orders = Array.isArray(saved.orders) ? saved.orders : [];
+        const userReviews = Array.isArray(saved.userReviews) ? saved.userReviews : [];
+        let transitioning = false;
+        let activePopover = null;
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+        function persistState() {
+          try {
+            localStorage.setItem(
+              STORAGE_KEY,
+              JSON.stringify({ lang, cartCounts, isMonthly, promoCode, orders: orders.slice(-5), limitedStock, userReviews: userReviews.slice(-8) })
+            );
+          } catch (_) {}
+        }
+
+        function fmtPrice(val) {
+          return lang === "fr" ? val.toFixed(2).replace(".", ",") + " €" : "€" + val.toFixed(2);
+        }
+
+        // Layout state
+        const layout = {
+          isMobile: false,
+          W: window.innerWidth,
+          H: window.innerHeight,
+          Ws: 1344,
+          Hs: 752,
+          scale: 1,
+          offsetX: 0,
+          artS: 1,
+          artX: 0,
+          artY: 0,
+          Dw: 430,
+          sb: 0,
+        };
+
+        // Pricing helper (tiered 6-pack 10%, 12-pack 20%, Monthly Refill 20% + Promo Code)
+        function getPackPricing(count, monthly, code = promoCode) {
+          const t = I18N[lang];
+          const rawTotal = count * PRICE;
+          let discountRate = 0;
+          let tierLabel = "";
+          if (monthly) {
+            discountRate = 0.2;
+            tierLabel = t.tierMonthly;
+          } else if (count >= 12) {
+            discountRate = 0.2;
+            tierLabel = t.tier12;
+          } else if (count >= 6) {
+            discountRate = 0.1;
+            tierLabel = t.tier6;
+          }
+
+          let freeShip = count >= 6;
+          const promo = code ? PROMO_CODES[code] : null;
+          if (promo) {
+            if (promo.type === "pct") {
+              discountRate = Math.min(0.4, 1 - (1 - discountRate) * (1 - promo.value));
+              tierLabel = tierLabel ? `${tierLabel} + ${promo[lang]}` : promo[lang];
+            } else if (promo.type === "ship") {
+              freeShip = true;
+              tierLabel = tierLabel ? `${tierLabel} + ${promo[lang]}` : promo[lang];
+            }
+          }
+
+          const finalTotal = rawTotal * (1 - discountRate);
+          const savedAmt = rawTotal - finalTotal;
+          const shipping = count === 0 || freeShip ? 0 : 3.5;
+          return { rawTotal, finalTotal, saved: savedAmt, discountRate, tierLabel, freeShip, shipping, grandTotal: finalTotal + shipping };
+        }
+
+        // --- Sliding Condensation Droplets Masked to Can Silhouette ---
+        const canStaticBeads = Array.from({ length: 24 }, () => ({
+          x: 68 + Math.random() * 140,
+          y: 42 + Math.random() * 525,
+          r: 1.1 + Math.random() * 2.1,
+        }));
+        const canSlideDrops = Array.from({ length: 6 }, () => ({
+          x: 78 + Math.random() * 120,
+          y: 55 + Math.random() * 440,
+          r: 2.3 + Math.random() * 1.9,
+          vy: 10 + Math.random() * 14,
+          trail: 12 + Math.random() * 16,
+        }));
+        let activeMaskCanvas = null;
+
+        function buildCanMask(canCanvas) {
+          const mask = document.createElement("canvas");
+          mask.width = 275;
+          mask.height = 615;
+          const mctx = mask.getContext("2d");
+          const scale = Math.min(275 / canCanvas.width, 615 / canCanvas.height);
+          const dw = canCanvas.width * scale;
+          const dh = canCanvas.height * scale;
+          const dx = (275 - dw) / 2;
+          const dy = (615 - dh) / 2;
+          mctx.drawImage(canCanvas, dx, dy, dw, dh);
+          return mask;
+        }
+
+        function renderCondensation(dt) {
+          if (!activeMaskCanvas || reducedMotion.matches) {
+            condCtx.clearRect(0, 0, 275, 615);
+            return;
+          }
+          condCtx.clearRect(0, 0, 275, 615);
+
+          const glintX = 138 + mx * 75;
+          const grad = condCtx.createLinearGradient(glintX - 42, 0, glintX + 42, 0);
+          grad.addColorStop(0, "rgba(255,255,255,0)");
+          grad.addColorStop(0.5, "rgba(255,245,234,0.16)");
+          grad.addColorStop(1, "rgba(255,255,255,0)");
+          condCtx.fillStyle = grad;
+          condCtx.fillRect(0, 0, 275, 615);
+
+          for (let i = 0; i < canStaticBeads.length; i++) {
+            const b = canStaticBeads[i];
+            condCtx.fillStyle = "rgba(255, 245, 234, 0.42)";
+            condCtx.beginPath();
+            condCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+            condCtx.fill();
+
+            condCtx.fillStyle = "rgba(43, 16, 20, 0.22)";
+            condCtx.beginPath();
+            condCtx.arc(b.x + 0.5, b.y + b.r * 0.7, b.r * 0.65, 0, Math.PI);
+            condCtx.fill();
+          }
+
+          for (let i = 0; i < canSlideDrops.length; i++) {
+            const d = canSlideDrops[i];
+            d.y += d.vy * dt;
+            if (d.y > 575) {
+              d.y = 48;
+              d.x = 76 + Math.random() * 124;
+            }
+            const tGrad = condCtx.createLinearGradient(d.x, d.y - d.trail, d.x, d.y);
+            tGrad.addColorStop(0, "rgba(255,245,234,0)");
+            tGrad.addColorStop(1, "rgba(255,245,234,0.34)");
+            condCtx.strokeStyle = tGrad;
+            condCtx.lineWidth = d.r * 0.7;
+            condCtx.lineCap = "round";
+            condCtx.beginPath();
+            condCtx.moveTo(d.x, d.y - d.trail);
+            condCtx.lineTo(d.x, d.y);
+            condCtx.stroke();
+
+            condCtx.fillStyle = "rgba(255, 248, 240, 0.72)";
+            condCtx.beginPath();
+            condCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+            condCtx.fill();
+          }
+
+          condCtx.globalCompositeOperation = "destination-in";
+          condCtx.drawImage(activeMaskCanvas, 0, 0);
+          condCtx.globalCompositeOperation = "source-over";
+        }
+
+        // --- VFX Particle Engine ---
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        const ambientBubbles = Array.from({ length: 46 }, () => ({
+          x: Math.random(),
+          y: Math.random(),
+          r: 1.4 + Math.random() * 4.2,
+          vy: 0.03 + Math.random() * 0.06,
+          wobbleFreq: 1.5 + Math.random() * 2.2,
+          wobbleAmp: 0.004 + Math.random() * 0.008,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.14 + Math.random() * 0.34,
+          spark: Math.random() < 0.28,
+        }));
+        const burstParticles = [];
+
+        function resizeVfxCanvas() {
+          const w = window.innerWidth;
+          const h = window.innerHeight;
+          vfxCanvas.width = Math.round(w * dpr);
+          vfxCanvas.height = Math.round(h * dpr);
+          vfxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function emitBurst(screenX, screenY, count, speedMin, speedMax, colorPalette, upBias = 0) {
+          if (reducedMotion.matches) return;
+          for (let i = 0; i < count; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const speed = speedMin + Math.random() * (speedMax - speedMin);
+            burstParticles.push({
+              x: screenX,
+              y: screenY,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed + upBias,
+              r: 2 + Math.random() * 5.2,
+              life: 0,
+              maxLife: 0.45 + Math.random() * 0.5,
+              color: colorPalette[i % colorPalette.length],
+              isRing: i % 5 === 0,
+            });
+          }
+        }
+
+        function emitPointerSpark(screenX, screenY) {
+          if (reducedMotion.matches || burstParticles.length > 160) return;
+          const f = FLAVOURS[currentIdx];
+          burstParticles.push({
+            x: screenX + (Math.random() - 0.5) * 12,
+            y: screenY + (Math.random() - 0.5) * 12,
+            vx: (Math.random() - 0.5) * 35,
+            vy: -25 - Math.random() * 45,
+            r: 1.6 + Math.random() * 2.8,
+            life: 0,
+            maxLife: 0.38 + Math.random() * 0.25,
+            color: Math.random() < 0.5 ? "#fff5ea" : f.glow,
+            isRing: false,
+          });
+        }
+
+        function triggerShockwaveAndSheen() {
+          if (reducedMotion.matches) return;
+          gsap.fromTo(
+            shockRingEl,
+            { scale: 0.15, opacity: 0.9 },
+            { scale: 1.65, opacity: 0, duration: 0.85, ease: "power2.out", overwrite: "auto" }
+          );
+          gsap.fromTo(
+            canSheenEl,
+            { opacity: 0 },
+            {
+              opacity: 0.9,
+              duration: 0.15,
+              yoyo: true,
+              repeat: 1,
+              ease: "power1.inOut",
+              onStart: () => {
+                canSheenEl.style.transform = "translateX(-12%)";
+              },
+              onUpdate: function () {
+                const p = this.progress();
+                canSheenEl.style.transform = `translateX(${(-35 + p * 85).toFixed(1)}%)`;
+              },
+            }
+          );
+          gsap.fromTo(
+            auraEl,
+            { scale: 0.82, opacity: 0.95 },
+            { scale: 1, opacity: 0.72, duration: 1.0, ease: "power2.out", overwrite: "auto" }
+          );
+        }
+
+        function getCanMouthScreen() {
+          const stageX = layout.artX + CAN_MOUTH.x * layout.artS;
+          const stageY = layout.artY + CAN_MOUTH.y * layout.artS;
+          return {
+            x: layout.offsetX + stageX * layout.scale,
+            y: stageY * layout.scale,
+          };
+        }
+
+        function loadImage(url) {
+          return new Promise((resolve, reject) => {
+            const img = new Image();
+            img.decoding = "async";
+            img.onload = async () => {
+              try {
+                if (img.decode) await img.decode();
+              } catch (_) {}
+              resolve(img);
+            };
+            img.onerror = () => reject(new Error("Failed to load image: " + url));
+            img.src = url;
+          });
+        }
+
+        function extractCanFromRect(img, sx, sy, sw, sh) {
+          const tmp = document.createElement("canvas");
+          tmp.width = sw;
+          tmp.height = sh;
+          const tctx = tmp.getContext("2d", { willReadFrequently: true });
+          tctx.drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
+
+          const imgData = tctx.getImageData(0, 0, sw, sh);
+          const data = imgData.data;
+          const total = sw * sh;
+          const visited = new Uint8Array(total);
+          const removed = new Uint8Array(total);
+          const queue = new Int32Array(total);
+          let head = 0;
+          let tail = 0;
+
+          function isBackdrop(idx) {
+            const p = idx * 4;
+            const a = data[p + 3];
+            if (a < 20) return true;
+            const r = data[p];
+            const g = data[p + 1];
+            const b = data[p + 2];
+            const min = Math.min(r, g, b);
+            const max = Math.max(r, g, b);
+            return min > 236 && max - min < 16;
+          }
+
+          let hasOpaqueBg = false;
+
+          for (let x = 0; x < sw; x++) {
+            const topIdx = x;
+            const botIdx = (sh - 1) * sw + x;
+            if (!visited[topIdx] && isBackdrop(topIdx)) {
+              if (data[topIdx * 4 + 3] > 200) hasOpaqueBg = true;
+              visited[topIdx] = 1;
+              queue[tail++] = topIdx;
+            }
+            if (!visited[botIdx] && isBackdrop(botIdx)) {
+              if (data[botIdx * 4 + 3] > 200) hasOpaqueBg = true;
+              visited[botIdx] = 1;
+              queue[tail++] = botIdx;
+            }
+          }
+          for (let y = 0; y < sh; y++) {
+            const leftIdx = y * sw;
+            const rightIdx = y * sw + (sw - 1);
+            if (!visited[leftIdx] && isBackdrop(leftIdx)) {
+              if (data[leftIdx * 4 + 3] > 200) hasOpaqueBg = true;
+              visited[leftIdx] = 1;
+              queue[tail++] = leftIdx;
+            }
+            if (!visited[rightIdx] && isBackdrop(rightIdx)) {
+              if (data[rightIdx * 4 + 3] > 200) hasOpaqueBg = true;
+              visited[rightIdx] = 1;
+              queue[tail++] = rightIdx;
+            }
+          }
+
+          while (head < tail) {
+            const idx = queue[head++];
+            removed[idx] = 1;
+            data[idx * 4 + 3] = 0;
+
+            const x = idx % sw;
+            const y = (idx - x) / sw;
+
+            if (x > 0) {
+              const n = idx - 1;
+              if (!visited[n] && isBackdrop(n)) {
+                visited[n] = 1;
+                queue[tail++] = n;
+              }
+            }
+            if (x < sw - 1) {
+              const n = idx + 1;
+              if (!visited[n] && isBackdrop(n)) {
+                visited[n] = 1;
+                queue[tail++] = n;
+              }
+            }
+            if (y > 0) {
+              const n = idx - sw;
+              if (!visited[n] && isBackdrop(n)) {
+                visited[n] = 1;
+                queue[tail++] = n;
+              }
+            }
+            if (y < sh - 1) {
+              const n = idx + sw;
+              if (!visited[n] && isBackdrop(n)) {
+                visited[n] = 1;
+                queue[tail++] = n;
+              }
+            }
+          }
+
+          let minX = sw;
+          let minY = sh;
+          let maxX = 0;
+          let maxY = 0;
+
+          for (let y = 1; y < sh - 1; y++) {
+            for (let x = 1; x < sw - 1; x++) {
+              const idx = y * sw + x;
+              const p = idx * 4;
+              if (data[p + 3] === 0) continue;
+
+              if (hasOpaqueBg) {
+                const touchesBg =
+                  removed[idx - 1] || removed[idx + 1] || removed[idx - sw] || removed[idx + sw];
+                if (touchesBg) {
+                  const r = data[p];
+                  const g = data[p + 1];
+                  const b = data[p + 2];
+                  const minC = Math.min(r, g, b);
+                  const maxC = Math.max(r, g, b);
+                  const lum = (r + g + b) / 3;
+                  const chroma = maxC - minC;
+                  if (lum > 210 && chroma < 26) {
+                    const af = Math.max(0, Math.min(1, (248 - lum) / 38));
+                    data[p + 3] = Math.round(data[p + 3] * af);
+                    if (af > 0.12 && af < 0.99) {
+                      data[p] = Math.max(0, Math.min(255, Math.round((r - (1 - af) * 255) / af)));
+                      data[p + 1] = Math.max(0, Math.min(255, Math.round((g - (1 - af) * 255) / af)));
+                      data[p + 2] = Math.max(0, Math.min(255, Math.round((b - (1 - af) * 255) / af)));
+                    }
+                  } else if (minC > 165) {
+                    const af = Math.max(0.28, Math.min(1, 1 - (minC - 165) / 90));
+                    data[p + 3] = Math.round(data[p + 3] * af);
+                    data[p] = Math.max(0, Math.min(255, Math.round((r - (1 - af) * 255) / af)));
+                    data[p + 1] = Math.max(0, Math.min(255, Math.round((g - (1 - af) * 255) / af)));
+                    data[p + 2] = Math.max(0, Math.min(255, Math.round((b - (1 - af) * 255) / af)));
+                  }
+                }
+              }
+
+              if (data[p + 3] > 10) {
+                if (x < minX) minX = x;
+                if (x > maxX) maxX = x;
+                if (y < minY) minY = y;
+                if (y > maxY) maxY = y;
+              }
+            }
+          }
+
+          tctx.putImageData(imgData, 0, 0);
+
+          const cw = Math.max(1, maxX - minX + 1);
+          const ch = Math.max(1, maxY - minY + 1);
+          const out = document.createElement("canvas");
+          out.width = cw;
+          out.height = ch;
+          const octx = out.getContext("2d");
+          octx.imageSmoothingEnabled = true;
+          octx.imageSmoothingQuality = "high";
+          octx.drawImage(tmp, minX, minY, cw, ch, 0, 0, cw, ch);
+          return out;
+        }
+
+        function cloneCanvas(src) {
+          const c = document.createElement("canvas");
+          c.width = src.width;
+          c.height = src.height;
+          const ctx = c.getContext("2d");
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = "high";
+          ctx.drawImage(src, 0, 0);
+          return c;
+        }
+
+        function makeThumbCanvas(src, targetH = 260) {
+          const step1 = document.createElement("canvas");
+          step1.width = Math.max(1, Math.round(src.width * 0.5));
+          step1.height = Math.max(1, Math.round(src.height * 0.5));
+          const s1ctx = step1.getContext("2d");
+          s1ctx.imageSmoothingEnabled = true;
+          s1ctx.imageSmoothingQuality = "high";
+          s1ctx.drawImage(src, 0, 0, step1.width, step1.height);
+
+          const ratio = targetH / step1.height;
+          const out = document.createElement("canvas");
+          out.width = Math.max(1, Math.round(step1.width * ratio));
+          out.height = targetH;
+          const octx = out.getContext("2d");
+          octx.imageSmoothingEnabled = true;
+          octx.imageSmoothingQuality = "high";
+          octx.drawImage(step1, 0, 0, out.width, out.height);
+          return out;
+        }
+
+        const prepared = [];
+
+        async function prepareAllAssets() {
+          const [canImgs, fruitImgs] = await Promise.all([
+            Promise.all(FLAVOURS.map((f) => loadImage(f.hdUrl))),
+            Promise.all(FLAVOURS.map((f) => loadImage(f.fruitUrl))),
+          ]);
+
+          FLAVOURS.forEach((f, idx) => {
+            const heroCan = extractCanFromRect(canImgs[idx], 0, 0, canImgs[idx].naturalWidth, canImgs[idx].naturalHeight);
+            heroCan.className = "can-body";
+
+            const fruitCanvas = extractCanFromRect(fruitImgs[idx], 0, 0, fruitImgs[idx].naturalWidth, fruitImgs[idx].naturalHeight);
+
+            const thumbCan = makeThumbCanvas(heroCan, 240);
+            selButtons[idx].canWrap.replaceChildren(cloneCanvas(thumbCan));
+
+            prepared[idx] = {
+              can: heroCan,
+              canMask: buildCanMask(heroCan),
+              selCan: thumbCan,
+              splash: makeSplashSvg(f.splashColors),
+              fruit: fruitCanvas,
+              drops: Array.from({ length: 10 }, (_, d) => makeDropSvg(d, f.dropColors)),
+            };
+          });
+        }
+
+        const assetsReadyPromise = prepareAllAssets();
+
+        function buildHeadline(idx) {
+          const f = FLAVOURS[idx];
+          hlEl.style.color = f.hlColor;
+          hlEl.replaceChildren();
+
+          const letters = [];
+          f.lines.forEach((lineText) => {
+            const lineEl = document.createElement("span");
+            lineEl.className = "hl-line";
+            for (const ch of lineText) {
+              const span = document.createElement("span");
+              span.className = "hl-ch";
+              span.textContent = ch === " " ? "\u00a0" : ch;
+              span.addEventListener("pointerenter", () => {
+                if (transitioning || reducedMotion.matches) return;
+                const r = span.getBoundingClientRect();
+                emitPointerSpark(r.left + r.width / 2, r.top + r.height / 2);
+                playBubblePop(520);
+                gsap.fromTo(
+                  span,
+                  { scaleY: 0.78, scaleX: 1.12 },
+                  {
+                    scaleY: 1,
+                    scaleX: 1,
+                    duration: 0.9,
+                    ease: "elastic.out(1, 0.35)",
+                    transformOrigin: "50% 100%",
+                    overwrite: "auto",
+                  }
+                );
+              });
+              lineEl.appendChild(span);
+              letters.push(span);
+            }
+            hlEl.appendChild(lineEl);
+          });
+
+          fitHeadline();
+          return letters;
+        }
+
+        function fitHeadline() {
+          const { isMobile, artS, artX, artY, Dw } = layout;
+          if (!artS) return;
+
+          if (isMobile) {
+            const hx = (26 - artX) / artS;
+            const hy = (166 - artY) / artS;
+            headlineBoxEl.style.left = hx + "px";
+            headlineBoxEl.style.top = hy + "px";
+
+            hlEl.style.fontSize = 100 / artS + "px";
+            const lineEls = hlEl.querySelectorAll(".hl-line");
+            let maxW = 0;
+            lineEls.forEach((line, li) => {
+              const w = (li === 1 ? line.offsetLeft + line.offsetWidth : line.offsetWidth) * artS;
+              if (w > maxW) maxW = w;
+            });
+            const stageSize = maxW > 0 ? Math.min(116, (100 * (Dw - 60)) / maxW) : 100;
+            hlEl.style.fontSize = stageSize / artS + "px";
+          } else {
+            const hx = (60 - artX) / artS;
+            const hy = (158 - artY) / artS;
+            headlineBoxEl.style.left = hx + "px";
+            headlineBoxEl.style.top = hy + "px";
+
+            hlEl.style.fontSize = 166 / artS + "px";
+            const maxAllowed = Math.max(460, layout.Ws - 620);
+            const lineEls = hlEl.querySelectorAll(".hl-line");
+            let maxW = 0;
+            lineEls.forEach((line, li) => {
+              const w = (li === 1 ? line.offsetLeft + line.offsetWidth : line.offsetWidth) * artS;
+              if (w > maxW) maxW = w;
+            });
+            if (maxW > maxAllowed) {
+              const adjusted = (166 * maxAllowed) / maxW;
+              hlEl.style.fontSize = adjusted / artS + "px";
+            }
+          }
+        }
+
+        function updateLayout() {
+          const W = window.innerWidth;
+          const H = window.innerHeight;
+          const isMobile = W / H < 0.8 || W < 560;
+
+          layout.W = W;
+          layout.H = H;
+          layout.isMobile = isMobile;
+          resizeVfxCanvas();
+
+          if (isMobile) {
+            root.classList.add("m");
+            const Dw = Math.max(430, (760 * W) / H);
+            const scale = W / Dw;
+            const Hs = H / scale;
+            const sbPx = sbProbe ? sbProbe.getBoundingClientRect().height : 0;
+            const sb = sbPx / scale;
+
+            root.style.setProperty("--sb", sb.toFixed(2) + "px");
+            stage.style.width = Dw + "px";
+            stage.style.height = Hs + "px";
+            stage.style.transform = `scale(${scale})`;
+
+            navEl.style.display = "none";
+
+            const bottom = Hs - 224 - sb;
+            const artS = Math.min(0.64, Math.max(0.46, (bottom - 360) / 480));
+            const artX = Dw - 25 - 1145 * artS;
+            const artY = bottom - 790 * artS;
+
+            artEl.style.transform = `translate(${artX}px, ${artY}px) scale(${artS})`;
+
+            layout.Dw = Dw;
+            layout.Ws = Dw;
+            layout.Hs = Hs;
+            layout.scale = scale;
+            layout.offsetX = 0;
+            layout.artS = artS;
+            layout.artX = artX;
+            layout.artY = artY;
+            layout.sb = sb;
+          } else {
+            root.classList.remove("m");
+            root.style.setProperty("--sb", "0px");
+
+            const Wd = Math.max(900, (752 * W) / H);
+            const scale = Math.min(H / 752, W / Wd);
+            const Ws = Math.min(W / scale, 1560);
+            const Hs = H / scale;
+            const offsetX = (W - Ws * scale) / 2;
+
+            stage.style.width = Ws + "px";
+            stage.style.height = Hs + "px";
+            stage.style.transform = `translate(${offsetX}px, 0px) scale(${scale})`;
+
+            navEl.style.display = Ws < 1130 ? "none" : "";
+
+            const artS = Math.min(1, (Ws - 527) / 592);
+            const artX = Ws - 125 - 1145 * artS;
+            const artY = Hs - 752 * artS;
+
+            artEl.style.transform = `translate(${artX}px, ${artY}px) scale(${artS})`;
+
+            layout.Ws = Ws;
+            layout.Hs = Hs;
+            layout.scale = scale;
+            layout.offsetX = offsetX;
+            layout.artS = artS;
+            layout.artX = artX;
+            layout.artY = artY;
+            layout.sb = 0;
+          }
+
+          fitHeadline();
+        }
+
+        function setBaseColours(f) {
+          root.style.setProperty("--c1", f.c1);
+          root.style.setProperty("--c2", f.c2);
+          root.style.setProperty("--glow", f.glow);
+          root.style.background = f.c2;
+          bgEl.style.background = `radial-gradient(120% 120% at 8% 0%, ${f.c1} 0%, ${f.c2} 78%)`;
+        }
+
+        function applyLanguageUI() {
+          const t = I18N[lang];
+          root.lang = lang;
+          langBtn.textContent = lang.toUpperCase();
+          myTinLabelEl.textContent = t.myPack;
+          ingTextEl.textContent = t.ingBtn;
+          addLabelEl.textContent = t.addToPack;
+          document.querySelectorAll("[data-nav-label]").forEach((el) => {
+            const k = el.getAttribute("data-nav-label");
+            if (t.nav[k]) el.textContent = t.nav[k];
+          });
+          myTinCountEl.textContent = String(packTotal);
+          updateQtyDisplay(false);
+
+          const f = FLAVOURS[currentIdx];
+          const fl = f[lang];
+          labelTagEl.textContent =
+            f.id === "double-litchi"
+              ? `${fl.tag} · ${limitedStock} ${lang === "fr" ? "REST." : "LEFT"}`
+              : fl.tag;
+          descEl.textContent = fl.desc;
+
+          if (activePopover === "ing") renderIngredientsPopover();
+          else if (activePopover === "cart") renderCartPopover();
+          else if (activePopover === "reviews") renderReviewsPopover(labelRowEl);
+          else if (activePopover === "story" || activePopover === "delivery") {
+            const navMatch = document.querySelector(`.nav-link[data-nav="${activePopover}"]`);
+            renderNavPopover(activePopover, navMatch && navMatch.offsetParent ? navMatch : labelRowEl);
+          }
+        }
+
+        function applyFlavourContent(idx) {
+          const f = FLAVOURS[idx];
+          const fl = f[lang];
+          const bundle = prepared[idx];
+          if (!bundle) return [];
+
+          fruitFl.replaceChildren(bundle.fruit);
+          splashFl.replaceChildren(bundle.splash);
+          canFx.replaceChildren(bundle.can);
+          activeMaskCanvas = bundle.canMask;
+
+          dropSlots.forEach((slot, i) => {
+            slot.fl.replaceChildren(bundle.drops[i]);
+          });
+
+          stickerTxt.innerHTML = `<span>${f.sticker[0]}</span><span>${f.sticker[1]}</span>`;
+          labelTagEl.textContent =
+            f.id === "double-litchi"
+              ? `${fl.tag} · ${limitedStock} ${lang === "fr" ? "REST." : "LEFT"}`
+              : fl.tag;
+          descEl.textContent = fl.desc;
+          counterEl.textContent = String(idx + 1).padStart(2, "0") + " / 04";
+
+          selButtons.forEach(({ btn }, i) => {
+            const isAct = i === idx;
+            btn.classList.toggle("active", isAct);
+            btn.setAttribute("aria-selected", isAct ? "true" : "false");
+          });
+
+          const letters = buildHeadline(idx);
+          if (activePopover === "ing") {
+            renderIngredientsPopover();
+          }
+          return letters;
+        }
+
+        function prepBurstFromState(letters, isFirstLoad) {
+          gsap.set(canFx, {
+            y: isFirstLoad ? 140 : 0,
+            rotation: isFirstLoad ? -18 : 0,
+            scale: isFirstLoad ? 0.88 : 1,
+            transformOrigin: "50% 60%",
+          });
+          gsap.set(splashFx, {
+            clipPath: "circle(0% at 96% 52%)",
+            scale: 0.86,
+            transformOrigin: "96% 52%",
+          });
+          dropSlots.forEach((slot, i) => {
+            gsap.set(slot.fx, {
+              x: slot.dx,
+              y: slot.dy,
+              scale: 0.25,
+              rotation: -160 - i * 30,
+              opacity: 0,
+              transformOrigin: "50% 50%",
+            });
+          });
+          gsap.set(fruitFx, {
+            scale: 0,
+            rotation: -70,
+            x: 140,
+            y: 170,
+            transformOrigin: "50% 50%",
+          });
+          gsap.set(letters, { yPercent: 115, rotation: 9, skewX: -12 });
+          gsap.set(stickerFx, { scale: 0, rotation: -200, transformOrigin: "50% 50%" });
+          gsap.set([descEl, counterEl], { y: 14, opacity: 0 });
+        }
+
+        function playBurstIn(letters, isFirstLoad) {
+          if (reducedMotion.matches) {
+            gsap.set(canFx, { x: 0, y: 0, rotation: -7, scale: 1 });
+            gsap.set([splashFx, fruitFx, stickerFx, descEl, counterEl], { clearProps: "all" });
+            gsap.set(letters, { clearProps: "all" });
+            dropSlots.forEach((s) => gsap.set(s.fx, { clearProps: "all" }));
+            return gsap.timeline();
+          }
+
+          const mouth = getCanMouthScreen();
+          const f = FLAVOURS[currentIdx];
+          emitBurst(mouth.x, mouth.y, 42, 120, 480, f.dropColors, -60);
+          triggerShockwaveAndSheen();
+          if (!isFirstLoad) playCanCrack();
+
+          const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+          tl.fromTo(
+            canFx,
+            { y: isFirstLoad ? 140 : 18, rotation: isFirstLoad ? -18 : 0, scale: isFirstLoad ? 0.88 : 1 },
+            { y: 0, rotation: -7, scale: 1, duration: 0.9, ease: "back.out(1.6)", transformOrigin: "50% 60%" },
+            0
+          );
+
+          tl.fromTo(
+            splashFx,
+            { clipPath: "circle(0% at 96% 52%)", scale: 0.86 },
+            {
+              clipPath: "circle(150% at 96% 52%)",
+              scale: 1,
+              duration: 1.05,
+              ease: "power2.out",
+              transformOrigin: "96% 52%",
+            },
+            0.08
+          );
+
+          dropSlots.forEach((slot, i) => {
+            tl.fromTo(
+              slot.fx,
+              {
+                x: slot.dx,
+                y: slot.dy,
+                scale: 0.25,
+                rotation: -160 - i * 30,
+                opacity: 0,
+              },
+              {
+                x: 0,
+                y: 0,
+                scale: 1,
+                rotation: 0,
+                opacity: 1,
+                duration: 0.95 + i * 0.03,
+                ease: "back.out(1.25)",
+                transformOrigin: "50% 50%",
+              },
+              0.14 + i * 0.045
+            );
+          });
+
+          tl.fromTo(
+            fruitFx,
+            { scale: 0, rotation: -70, x: 140, y: 170 },
+            { scale: 1, rotation: 0, x: 0, y: 0, duration: 1.0, ease: "back.out(1.5)", transformOrigin: "50% 50%" },
+            0.22
+          );
+
+          tl.fromTo(
+            letters,
+            { yPercent: 115, rotation: 9, skewX: -12 },
+            { yPercent: 0, rotation: 0, skewX: 0, duration: 0.8, stagger: 0.035, ease: "power4.out" },
+            0.12
+          );
+
+          tl.fromTo(
+            stickerFx,
+            { scale: 0, rotation: -200 },
+            { scale: 1, rotation: 0, duration: 0.8, ease: "back.out(2.2)", transformOrigin: "50% 50%" },
+            0.55
+          );
+
+          tl.fromTo(
+            [descEl, counterEl],
+            { y: 14, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.5, stagger: 0.06, ease: "power3.out" },
+            0.3
+          );
+
+          return tl;
+        }
+
+        function getFloodCenterScreen() {
+          const canArtX = 815 + 137.5;
+          const canArtY = 165 + 307.5;
+          const stageX = layout.artX + canArtX * layout.artS;
+          const stageY = layout.artY + canArtY * layout.artS;
+          const sx = layout.offsetX + stageX * layout.scale;
+          const sy = stageY * layout.scale;
+          const maxR =
+            Math.max(
+              Math.hypot(sx, sy),
+              Math.hypot(layout.W - sx, sy),
+              Math.hypot(sx, layout.H - sy),
+              Math.hypot(layout.W - sx, layout.H - sy)
+            ) + 40;
+          return { sx, sy, maxR };
+        }
+
+        async function selectFlavour(nextIdx) {
+          const targetIdx = ((nextIdx % FLAVOURS.length) + FLAVOURS.length) % FLAVOURS.length;
+          if (targetIdx === currentIdx || transitioning) return;
+
+          closePopover();
+          transitioning = true;
+          playFlavourWhoosh();
+
+          await assetsReadyPromise;
+
+          const nextFlavour = FLAVOURS[targetIdx];
+
+          if (reducedMotion.matches) {
+            currentIdx = targetIdx;
+            setBaseColours(nextFlavour);
+            const letters = applyFlavourContent(targetIdx);
+            gsap.set(canFx, { x: 0, y: 0, rotation: -7, scale: 1 });
+            gsap.set([splashFx, fruitFx, stickerFx, descEl, counterEl], { clearProps: "all" });
+            gsap.set(letters, { clearProps: "all" });
+            dropSlots.forEach((s) => gsap.set(s.fx, { clearProps: "all" }));
+            transitioning = false;
+            return;
+          }
+
+          const currentLetters = Array.from(hlEl.querySelectorAll(".hl-ch"));
+
+          const master = gsap.timeline();
+
+          const pull = gsap.timeline({ defaults: { ease: "power3.in" } });
+
+          dropSlots.forEach((slot, i) => {
+            pull.to(
+              slot.fx,
+              {
+                x: slot.dx,
+                y: slot.dy,
+                scale: 0.25,
+                rotation: 140,
+                opacity: 0,
+                duration: 0.42,
+                ease: "power2.in",
+                transformOrigin: "50% 50%",
+              },
+              (9 - i) * 0.022
+            );
+          });
+
+          pull.to(
+            splashFx,
+            {
+              clipPath: "circle(0% at 96% 52%)",
+              scale: 0.9,
+              duration: 0.5,
+              ease: "power2.in",
+              transformOrigin: "96% 52%",
+            },
+            0.05
+          );
+
+          pull.to(
+            fruitFx,
+            { scale: 0, rotation: 60, x: 140, y: 170, duration: 0.42, transformOrigin: "50% 50%" },
+            0.02
+          );
+
+          pull.to(
+            currentLetters,
+            { yPercent: -115, rotation: -6, duration: 0.4, stagger: 0.018 },
+            0
+          );
+
+          pull.to(
+            stickerFx,
+            { scale: 0, rotation: 160, duration: 0.35, transformOrigin: "50% 50%" },
+            0
+          );
+
+          pull.to([descEl, counterEl], { y: -12, opacity: 0, duration: 0.25 }, 0);
+
+          pull.to(
+            canFx,
+            { y: 18, rotation: 0, duration: 0.38, ease: "power3.inOut", transformOrigin: "50% 60%" },
+            0.16
+          );
+
+          master.add(pull, 0);
+
+          const midStart = pull.duration();
+          const { sx, sy, maxR } = getFloodCenterScreen();
+
+          bgFloodEl.style.background = `radial-gradient(120% 120% at 8% 0%, ${nextFlavour.c1} 0%, ${nextFlavour.c2} 78%)`;
+          gsap.set(bgFloodEl, { clipPath: `circle(0px at ${sx}px ${sy}px)` });
+
+          master.to(
+            bgFloodEl,
+            {
+              clipPath: `circle(${maxR}px at ${sx}px ${sy}px)`,
+              duration: 0.85,
+              ease: "power2.inOut",
+              onComplete: () => {
+                setBaseColours(nextFlavour);
+                gsap.set(bgFloodEl, { clipPath: `circle(0px at ${sx}px ${sy}px)` });
+              },
+            },
+            midStart
+          );
+
+          master.to(
+            canFx,
+            {
+              rotation: 180,
+              scale: 0.9,
+              duration: 0.28,
+              ease: "power2.in",
+              transformOrigin: "50% 55%",
+              onComplete: () => {
+                currentIdx = targetIdx;
+                const nextLetters = applyFlavourContent(targetIdx);
+                prepBurstFromState(nextLetters, false);
+                gsap.set(canFx, { y: 18, rotation: 180, scale: 0.9 });
+              },
+            },
+            midStart
+          );
+
+          master.fromTo(
+            canFx,
+            { rotation: 180, scale: 0.9 },
+            {
+              rotation: 360,
+              scale: 1,
+              duration: 0.34,
+              ease: "power2.out",
+              transformOrigin: "50% 55%",
+              immediateRender: false,
+              onComplete: () => {
+                gsap.set(canFx, { rotation: 0 });
+              },
+            },
+            midStart + 0.28
+          );
+
+          master.call(
+            () => {
+              const letters = Array.from(hlEl.querySelectorAll(".hl-ch"));
+              const burst = playBurstIn(letters, false);
+              burst.eventCallback("onComplete", () => {
+                transitioning = false;
+              });
+            },
+            null,
+            midStart + 0.62
+          );
+        }
+
+        // Can click
+        canBoxEl.addEventListener("click", () => {
+          playCanCrack();
+          if (transitioning || reducedMotion.matches) return;
+          const mouth = getCanMouthScreen();
+          const f = FLAVOURS[currentIdx];
+          emitBurst(mouth.x, mouth.y - 20, 28, 140, 390, f.dropColors, -140);
+          triggerShockwaveAndSheen();
+
+          gsap.fromTo(
+            canFx,
+            { rotation: -12, scale: 1.04 },
+            {
+              rotation: -7,
+              scale: 1,
+              duration: 1,
+              ease: "elastic.out(1.2, 0.25)",
+              transformOrigin: "50% 60%",
+              overwrite: "auto",
+            }
+          );
+          dropSlots.forEach((slot, i) => {
+            const hopY = -24 - (i % 3) * 11;
+            const hopRot = i % 2 === 0 ? 18 : -18;
+            gsap.fromTo(
+              slot.fx,
+              { y: hopY, rotation: hopRot },
+              {
+                y: 0,
+                rotation: 0,
+                duration: 1.1,
+                delay: i * 0.02,
+                ease: "elastic.out(1, 0.4)",
+                transformOrigin: "50% 50%",
+                overwrite: "auto",
+              }
+            );
+          });
+        });
+
+        // Quantity & Add to pack
+        function updateQtyDisplay(animatePop) {
+          qtyValEl.textContent = String(qty);
+          const pricing = getPackPricing(qty, false, promoCode);
+          addPriceEl.textContent = fmtPrice(pricing.finalTotal);
+          if (animatePop && !reducedMotion.matches) {
+            gsap.fromTo(
+              qtyValEl,
+              { scale: 1.5 },
+              { scale: 1, duration: 0.4, ease: "back.out(3)", overwrite: "auto" }
+            );
+          }
+        }
+
+        document.querySelectorAll(".qty-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const delta = Number(btn.dataset.d);
+            const next = Math.min(9, Math.max(1, qty + delta));
+            if (next !== qty) {
+              qty = next;
+              playBubblePop(delta > 0 ? 580 : 420);
+              updateQtyDisplay(true);
+            }
+          });
+        });
+
+        function refreshPackUI() {
+          myTinCountEl.textContent = String(packTotal);
+          persistState();
+          if (activePopover === "cart") {
+            renderCartPopover();
+          }
+        }
+
+        function addCansToPack(flavourIdx, countToAdd, originEl) {
+          const bundle = prepared[flavourIdx];
+          playBubblePop(620);
+
+          if (!bundle || reducedMotion.matches) {
+            packTotal += countToAdd;
+            cartCounts[flavourIdx] += countToAdd;
+            cartView = "crate";
+            refreshPackUI();
+            return;
+          }
+
+          const startRect = originEl.getBoundingClientRect();
+          const targetRect = myTinCountEl.getBoundingClientRect();
+          const startX = startRect.left + startRect.width / 2;
+          const startY = startRect.top + startRect.height / 2;
+          const endX = targetRect.left + targetRect.width / 2;
+          const endY = targetRect.top + targetRect.height / 2;
+
+          emitBurst(startX, startY, 14, 70, 210, FLAVOURS[flavourIdx].dropColors, -40);
+
+          const count = Math.min(5, countToAdd);
+          for (let i = 0; i < count; i++) {
+            const flyEl = document.createElement("div");
+            flyEl.className = "fly-item";
+            flyEl.appendChild(cloneCanvas(bundle.selCan));
+            flyLayer.appendChild(flyEl);
+
+            gsap.set(flyEl, {
+              x: startX,
+              y: startY,
+              xPercent: -50,
+              yPercent: -50,
+              opacity: 0,
+              scale: 0.25,
+              rotation: 0,
+            });
+
+            const tl = gsap.timeline({
+              delay: i * 0.07,
+              onComplete: () => flyEl.remove(),
+            });
+
+            tl.to(flyEl, { opacity: 1, scale: 1, duration: 0.15, ease: "power2.out" }, 0);
+            tl.to(flyEl, { x: endX, duration: 0.8, ease: "power1.inOut" }, 0.15);
+            tl.to(flyEl, { y: endY, duration: 0.8, ease: "back.in(1.1)" }, 0.15);
+            tl.to(flyEl, { rotation: 540, scale: 0.35, duration: 0.8, ease: "power1.in" }, 0.15);
+          }
+
+          gsap.delayedCall(0.8, () => {
+            packTotal += countToAdd;
+            cartCounts[flavourIdx] += countToAdd;
+            cartView = "crate";
+            refreshPackUI();
+            playBubblePop(760);
+            emitBurst(endX, endY, 16, 60, 190, ["#fff5ea", FLAVOURS[flavourIdx].glow, "#2b1014"], 0);
+            gsap.fromTo(
+              myTinBtn,
+              { scale: 1.16 },
+              { scale: 1, duration: 0.7, ease: "elastic.out(1, 0.4)", overwrite: "auto" }
+            );
+          });
+        }
+
+        addBtn.addEventListener("click", () => {
+          const addedQty = qty;
+          qty = 1;
+          updateQtyDisplay(false);
+          addCansToPack(currentIdx, addedQty, addBtn);
+        });
+
+        // Interactive popovers: Taste/Comparison, Verified Reviews, Crate + Promo + Checkout
+        function positionPopover(anchorEl) {
+          const r = (anchorEl && anchorEl.offsetParent ? anchorEl : labelRowEl).getBoundingClientRect();
+          popoverEl.classList.add("open");
+          const pr = popoverEl.getBoundingClientRect();
+          const left = Math.min(Math.max(16, r.left), window.innerWidth - pr.width - 16);
+          const fitsBelow = r.bottom + 12 + pr.height < window.innerHeight - 16;
+          const top = fitsBelow ? r.bottom + 12 : Math.max(16, r.top - pr.height - 12);
+          popoverEl.style.left = left + "px";
+          popoverEl.style.top = top + "px";
+        }
+
+        function closePopover() {
+          activePopover = null;
+          popoverEl.classList.remove("open");
+        }
+
+        function renderIngredientsPopover(anchor = ingBtn) {
+          const t = I18N[lang];
+          const f = FLAVOURS[currentIdx];
+          const fl = f[lang];
+          popoverEl.innerHTML = `
+            <div class="pop-head">
+              <span class="pop-title">${f.name}</span>
+              <button class="pop-close" type="button" aria-label="Close">×</button>
+            </div>
+            <div class="pop-body">
+              <div class="pop-meta-line">${fl.badge} · ${fl.occasion}</div>
+              ${f.id === "double-litchi" ? `<div class="stock-pill">${t.stockLeft(limitedStock)}</div>` : ""}
+              <div class="pop-quote">${fl.quote}</div>
+              <div class="taste-bars">
+                <div class="taste-row">
+                  <span>${t.sweetness}</span>
+                  <div class="taste-track"><div class="taste-fill" style="width:${f.profile.sweet}%"></div></div>
+                  <span>${f.profile.sweet}%</span>
+                </div>
+                <div class="taste-row">
+                  <span>${t.tartness}</span>
+                  <div class="taste-track"><div class="taste-fill" style="width:${f.profile.tart}%"></div></div>
+                  <span>${f.profile.tart}%</span>
+                </div>
+                <div class="taste-row">
+                  <span>${t.iceChill}</span>
+                  <div class="taste-track"><div class="taste-fill" style="width:${f.profile.chill}%"></div></div>
+                  <span>${f.profile.chill}%</span>
+                </div>
+              </div>
+              <div class="cmp-box">
+                <div class="cmp-head">
+                  <span>${t.cmpTitle}</span>
+                  <span>Ciao</span>
+                  <span>${t.cmpStd}</span>
+                </div>
+                <div class="cmp-row">
+                  <span>${t.cmpCal}</span>
+                  <strong>${fl.kcal.split(" / ")[0]}</strong>
+                  <span class="cmp-old">115 kcal</span>
+                </div>
+                <div class="cmp-row">
+                  <span>${t.cmpSugar}</span>
+                  <strong>0,0g</strong>
+                  <span class="cmp-old">27g</span>
+                </div>
+                <div class="cmp-row">
+                  <span>${t.cmpLift}</span>
+                  <strong>${t.cmpGuarana}</strong>
+                  <span class="cmp-old">${t.cmpTaurine}</span>
+                </div>
+              </div>
+              <div>${fl.ingredients}</div>
+              <div class="pop-grid">
+                <span>${t.caffeine}</span><strong>${t.caffeineVal}</strong>
+                <span>${t.dietary}</span><strong>${t.dietaryVal}</strong>
+              </div>
+              <button class="pop-primary-btn" id="pop-add-flavour" type="button">${t.addOneBtn(f.short, fmtPrice(PRICE))}</button>
+              <button class="pop-sec-btn" id="pop-open-reviews" type="button">${t.seeReviews}</button>
+            </div>
+          `;
+          popoverEl.querySelector(".pop-close").addEventListener("click", closePopover);
+          popoverEl.querySelector("#pop-add-flavour").addEventListener("click", (e) => {
+            addCansToPack(currentIdx, 1, e.currentTarget);
+          });
+          popoverEl.querySelector("#pop-open-reviews").addEventListener("click", () => {
+            activePopover = "reviews";
+            renderReviewsPopover(anchor);
+          });
+          positionPopover(anchor);
+        }
+
+        function renderReviewsPopover(anchorEl) {
+          const t = I18N[lang];
+          const allReviews = [...userReviews.slice().reverse(), ...DEFAULT_REVIEWS];
+          const avg = (
+            allReviews.reduce((acc, r) => acc + r.rating, 0) / Math.max(1, allReviews.length)
+          ).toFixed(1);
+
+          const listHtml = allReviews
+            .slice(0, 6)
+            .map(
+              (r) => `
+              <div class="rev-card">
+                <div class="rev-card-top">
+                  <span>${escHtml(r.name)} · ${escHtml(r.flavour)}</span>
+                  <span>${"★".repeat(r.rating)}</span>
+                </div>
+                <div>${escHtml(r[lang] || r.text || "")}</div>
+              </div>
+            `
+            )
+            .join("");
+
+          popoverEl.innerHTML = `
+            <div class="pop-head">
+              <span class="pop-title">${t.revTitle}</span>
+              <button class="pop-close" type="button" aria-label="Close">×</button>
+            </div>
+            <div class="pop-body">
+              <div class="rev-summary">
+                <span class="rev-score">${avg} ★</span>
+                <span>${3850 + userReviews.length} · ${t.revSub}</span>
+              </div>
+              <div class="rev-list">${listHtml}</div>
+              <form class="rev-form" id="rev-form">
+                <strong>${t.revFormTitle}</strong>
+                <input class="chk-input" type="text" name="name" maxlength="40" placeholder="${t.revNamePh}" required />
+                <select class="rev-select" name="flavour">
+                  ${FLAVOURS.map((f, i) => `<option value="${escHtml(f.short)}" ${i === currentIdx ? "selected" : ""}>${escHtml(f.short)}</option>`).join("")}
+                </select>
+                <select class="rev-select" name="rating">
+                  <option value="5">★★★★★ (5/5)</option>
+                  <option value="4">★★★★☆ (4/5)</option>
+                  <option value="3">★★★☆☆ (3/5)</option>
+                </select>
+                <textarea class="rev-textarea" name="text" maxlength="180" placeholder="${t.revCommentPh}" required></textarea>
+                <button class="pop-primary-btn" type="submit">${t.revSubmit}</button>
+              </form>
+            </div>
+          `;
+          popoverEl.querySelector(".pop-close").addEventListener("click", closePopover);
+          popoverEl.querySelector("#rev-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            const entry = {
+              name: String(fd.get("name") || "").trim().slice(0, 40) || "Fan Ciao",
+              flavour: String(fd.get("flavour") || FLAVOURS[currentIdx].short),
+              rating: Math.max(1, Math.min(5, Number(fd.get("rating")) || 5)),
+              text: String(fd.get("text") || "").trim().slice(0, 180),
+            };
+            if (!entry.text) return;
+            userReviews.push(entry);
+            persistState();
+            playBubblePop(680);
+            renderReviewsPopover(anchorEl);
+          });
+          positionPopover(anchorEl);
+        }
+
+        function renderCartPopover() {
+          const t = I18N[lang];
+          const pricing = getPackPricing(packTotal, isMonthly, promoCode);
+          const latestOrder = orders.length ? orders[orders.length - 1] : null;
+
+          if (cartView === "confirmed") {
+            popoverEl.innerHTML = `
+              <div class="pop-head">
+                <span class="pop-title">${t.doneTitle}</span>
+                <button class="pop-close" type="button" aria-label="Close">×</button>
+              </div>
+              <div class="pop-body chk-done">
+                <div class="pop-meta-line">${t.doneNo(lastOrderId)}</div>
+                <h3>${t.doneHead}</h3>
+                <div>${t.doneBody}</div>
+                <button class="pop-primary-btn" id="chk-continue" type="button">${t.keepExploring}</button>
+              </div>
+            `;
+            popoverEl.querySelector(".pop-close").addEventListener("click", closePopover);
+            popoverEl.querySelector("#chk-continue").addEventListener("click", () => {
+              cartView = "crate";
+              closePopover();
+            });
+            positionPopover(myTinBtn);
+            return;
+          }
+
+          if (cartView === "checkout") {
+            popoverEl.innerHTML = `
+              <div class="pop-head">
+                <span class="pop-title">${t.chkTitle(packTotal)}</span>
+                <button class="pop-close" type="button" aria-label="Close">×</button>
+              </div>
+              <div class="pop-body">
+                <button class="chk-back" type="button">${t.backCrate}</button>
+                <div class="pop-meta-line">${pricing.tierLabel || t.stdPack} · ${pricing.freeShip ? t.freeCold : t.plusShip}</div>
+                <form class="chk-form" id="chk-form">
+                  <input class="chk-input" type="text" name="name" placeholder="${t.namePh}" required />
+                  <input class="chk-input" type="email" name="email" placeholder="${t.emailPh}" required />
+                  <input class="chk-input" type="text" name="address" placeholder="${t.addrPh}" required />
+                  <button class="pop-primary-btn" type="submit">
+                    ${t.confirmPay(fmtPrice(pricing.grandTotal))}
+                  </button>
+                </form>
+                <div class="pop-save-note">${t.dispatchNote}</div>
+              </div>
+            `;
+            popoverEl.querySelector(".pop-close").addEventListener("click", closePopover);
+            popoverEl.querySelector(".chk-back").addEventListener("click", () => {
+              cartView = "crate";
+              renderCartPopover();
+            });
+            popoverEl.querySelector("#chk-form").addEventListener("submit", (e) => {
+              e.preventDefault();
+              const fd = new FormData(e.target);
+              lastOrderId = "CE-" + Math.floor(1000 + Math.random() * 9000);
+              const litchiOrdered = cartCounts[3] || 0;
+              if (litchiOrdered > 0) {
+                limitedStock = Math.max(2, limitedStock - litchiOrdered);
+              }
+              orders.push({
+                id: lastOrderId,
+                total: pricing.grandTotal,
+                cans: packTotal,
+                promo: promoCode || "",
+                customer: String(fd.get("name") || "").slice(0, 60),
+                at: Date.now(),
+              });
+              packTotal = 0;
+              cartCounts.fill(0);
+              myTinCountEl.textContent = "0";
+              cartView = "confirmed";
+              persistState();
+              if (currentIdx === 3) applyFlavourContent(3);
+              playCanCrack();
+              const r = myTinBtn.getBoundingClientRect();
+              emitBurst(r.left + r.width / 2, r.top + r.height / 2, 34, 90, 320, ["#fff5ea", "#ff99b8", "#ffc97a", "#c4b0ff"], 0);
+              renderCartPopover();
+            });
+            positionPopover(myTinBtn);
+            return;
+          }
+
+          const capacity = packTotal > 6 ? 12 : 6;
+          const remainingForFree = Math.max(0, FREE_SHIPPING_CANS - packTotal);
+          const pct = Math.min(100, (packTotal / FREE_SHIPPING_CANS) * 100);
+
+          const slotIndices = [];
+          cartCounts.forEach((cnt, fIdx) => {
+            for (let k = 0; k < cnt && slotIndices.length < capacity; k++) {
+              slotIndices.push(fIdx);
+            }
+          });
+
+          const rows = FLAVOURS.map((f, i) => {
+            const count = cartCounts[i];
+            if (!count) return "";
+            return `
+              <div class="pop-cart-row">
+                <span>${f.short}</span>
+                <div class="pop-mini-qty">
+                  <button class="pop-mini-btn" type="button" data-f="${i}" data-d="-1" aria-label="Remove one ${f.short}">−</button>
+                  <span>${count}</span>
+                  <button class="pop-mini-btn" type="button" data-f="${i}" data-d="1" aria-label="Add one ${f.short}">+</button>
+                  <strong>${fmtPrice(count * PRICE * (1 - pricing.discountRate))}</strong>
+                </div>
+              </div>
+            `;
+          }).join("");
+
+          const needFor6 = Math.max(0, 6 - packTotal);
+          const needFor12 = Math.max(0, 12 - packTotal);
+          const smartUpgradeLabel =
+            packTotal > 0 && packTotal < 6
+              ? t.up6(needFor6)
+              : packTotal >= 6 && packTotal < 12
+                ? t.up12(needFor12)
+                : t.upCrate;
+
+          popoverEl.innerHTML = `
+            <div class="pop-head">
+              <span class="pop-title">${t.packTitle(packTotal)}</span>
+              <button class="pop-close" type="button" aria-label="Close">×</button>
+            </div>
+            <div class="pop-body">
+              <div class="sub-toggle">
+                <button class="sub-opt ${!isMonthly ? "active" : ""}" data-sub="0" type="button">${t.oneTime}</button>
+                <button class="sub-opt ${isMonthly ? "active" : ""}" data-sub="1" type="button">${t.monthly}</button>
+              </div>
+              <div class="crate-progress">
+                <div class="crate-prog-text">
+                  <span>${
+                    remainingForFree > 0 && !pricing.freeShip
+                      ? t.needFree(remainingForFree)
+                      : pricing.tierLabel || t.freeUnlocked
+                  }</span>
+                  <span>${Math.min(packTotal, FREE_SHIPPING_CANS)} / ${FREE_SHIPPING_CANS}</span>
+                </div>
+                <div class="crate-track"><div class="crate-fill" style="width:${pct}%"></div></div>
+              </div>
+              <div class="crate-slots" id="crate-slots"></div>
+              ${rows || `<div>${t.emptyCrate}</div>`}
+              <div class="pop-preset-row">
+                <button class="pop-preset-btn" id="btn-discovery" type="button">${t.discoveryBtn}</button>
+                <button class="pop-preset-btn" id="btn-upgrade" type="button">${smartUpgradeLabel}</button>
+              </div>
+              <div class="promo-box">
+                <form class="promo-row" id="promo-form">
+                  <input class="promo-input" type="text" name="code" value="${escHtml(promoCode)}" placeholder="${t.promoPlaceholder}" />
+                  <button class="promo-apply" type="submit">${t.promoApply}</button>
+                </form>
+                <div class="promo-hint">${t.promoHint}</div>
+                ${promoError ? `<div class="promo-msg">${escHtml(promoError)}</div>` : ""}
+                ${
+                  promoCode && PROMO_CODES[promoCode]
+                    ? `<div class="promo-active-pill">
+                        <span>✓ ${promoCode} (${PROMO_CODES[promoCode][lang]})</span>
+                        <button class="pop-clear" id="promo-remove" type="button">${t.promoRemove}</button>
+                      </div>`
+                    : ""
+                }
+              </div>
+              ${
+                packTotal
+                  ? `<div class="pop-cart-foot">
+                      <button class="pop-clear" id="btn-clear-all" type="button">${t.clearAll}</button>
+                      <span>
+                        ${pricing.saved > 0 ? `<span class="pop-strike">${fmtPrice(pricing.rawTotal)}</span>` : ""}
+                        ${fmtPrice(pricing.finalTotal)}
+                      </span>
+                    </div>
+                    ${pricing.saved > 0 ? `<div class="pop-save-note">${t.youSave(fmtPrice(pricing.saved), pricing.tierLabel)}</div>` : `<div class="pop-save-note">${t.dispatchNote}</div>`}
+                    <button class="pop-primary-btn" id="btn-checkout" type="button">${t.checkoutBtn(fmtPrice(pricing.finalTotal))}</button>`
+                  : ""
+              }
+              ${latestOrder ? `<div class="order-hist">${t.lastOrder(escHtml(latestOrder.id), fmtPrice(latestOrder.total))}</div>` : ""}
+            </div>
+          `;
+
+          const slotsEl = popoverEl.querySelector("#crate-slots");
+          for (let s = 0; s < capacity; s++) {
+            const slot = document.createElement("div");
+            slot.className = "crate-slot" + (s < slotIndices.length ? " filled" : "");
+            if (s < slotIndices.length && prepared[slotIndices[s]]) {
+              slot.appendChild(cloneCanvas(prepared[slotIndices[s]].selCan));
+            }
+            slotsEl.appendChild(slot);
+          }
+
+          popoverEl.querySelector(".pop-close").addEventListener("click", closePopover);
+          popoverEl.querySelectorAll(".sub-opt").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              isMonthly = btn.dataset.sub === "1";
+              playBubblePop(isMonthly ? 620 : 440);
+              persistState();
+              renderCartPopover();
+            });
+          });
+
+          popoverEl.querySelector("#promo-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const val = String(new FormData(e.target).get("code") || "").trim().toUpperCase();
+            if (!val) {
+              promoCode = "";
+              promoError = "";
+            } else if (PROMO_CODES[val]) {
+              promoCode = val;
+              promoError = "";
+              playBubblePop(720);
+            } else {
+              promoError = t.promoInvalid;
+              playBubblePop(280);
+            }
+            updateQtyDisplay(false);
+            persistState();
+            renderCartPopover();
+          });
+
+          const removePromoBtn = popoverEl.querySelector("#promo-remove");
+          if (removePromoBtn) {
+            removePromoBtn.addEventListener("click", () => {
+              promoCode = "";
+              promoError = "";
+              updateQtyDisplay(false);
+              persistState();
+              renderCartPopover();
+            });
+          }
+
+          popoverEl.querySelectorAll(".pop-mini-btn").forEach((b) => {
+            b.addEventListener("click", () => {
+              const fIdx = Number(b.dataset.f);
+              const d = Number(b.dataset.d);
+              if (d < 0 && cartCounts[fIdx] > 0) {
+                cartCounts[fIdx]--;
+                packTotal--;
+                playBubblePop(420);
+              } else if (d > 0) {
+                cartCounts[fIdx]++;
+                packTotal++;
+                playBubblePop(580);
+              }
+              refreshPackUI();
+            });
+          });
+
+          popoverEl.querySelector("#btn-discovery").addEventListener("click", () => {
+            for (let i = 0; i < FLAVOURS.length; i++) {
+              cartCounts[i]++;
+              packTotal++;
+            }
+            playCanCrack();
+            const r = myTinBtn.getBoundingClientRect();
+            emitBurst(r.left + r.width / 2, r.top + r.height / 2, 20, 70, 210, ["#fff5ea", "#ff99b8", "#ffc97a"], 0);
+            refreshPackUI();
+          });
+
+          popoverEl.querySelector("#btn-upgrade").addEventListener("click", () => {
+            const addN = packTotal > 0 && packTotal < 6 ? needFor6 : packTotal >= 6 && packTotal < 12 ? needFor12 : 6;
+            for (let k = 0; k < addN; k++) {
+              const target = packTotal === 0 ? k % FLAVOURS.length : currentIdx;
+              cartCounts[target]++;
+              packTotal++;
+            }
+            playCanCrack();
+            const r = myTinBtn.getBoundingClientRect();
+            emitBurst(r.left + r.width / 2, r.top + r.height / 2, 20, 70, 210, ["#fff5ea", "#ff99b8", "#c4b0ff"], 0);
+            refreshPackUI();
+          });
+
+          const clearBtn = popoverEl.querySelector("#btn-clear-all");
+          if (clearBtn) {
+            clearBtn.addEventListener("click", () => {
+              packTotal = 0;
+              cartCounts.fill(0);
+              refreshPackUI();
+            });
+          }
+
+          const chkBtn = popoverEl.querySelector("#btn-checkout");
+          if (chkBtn) {
+            chkBtn.addEventListener("click", () => {
+              playBubblePop(660);
+              cartView = "checkout";
+              renderCartPopover();
+            });
+          }
+
+          positionPopover(myTinBtn);
+        }
+
+        function renderNavPopover(key, anchorEl) {
+          const t = I18N[lang];
+          const copy =
+            key === "story"
+              ? { title: t.storyTitle, body: t.storyBody }
+              : { title: t.delivTitle, body: t.delivBody };
+
+          popoverEl.innerHTML = `
+            <div class="pop-head">
+              <span class="pop-title">${copy.title}</span>
+              <button class="pop-close" type="button" aria-label="Close">×</button>
+            </div>
+            <div class="pop-body">${copy.body}</div>
+          `;
+          popoverEl.querySelector(".pop-close").addEventListener("click", closePopover);
+          positionPopover(anchorEl);
+        }
+
+        langBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          lang = lang === "fr" ? "en" : "fr";
+          playBubblePop(lang === "fr" ? 600 : 520);
+          persistState();
+          applyLanguageUI();
+        });
+
+        ingBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (activePopover === "ing") closePopover();
+          else {
+            activePopover = "ing";
+            renderIngredientsPopover(ingBtn);
+          }
+        });
+
+        labelRowEl.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (activePopover === "ing") closePopover();
+          else {
+            activePopover = "ing";
+            renderIngredientsPopover(layout.isMobile ? labelRowEl : ingBtn);
+          }
+        });
+
+        myTinBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (activePopover === "cart") closePopover();
+          else {
+            activePopover = "cart";
+            if (cartView === "confirmed") cartView = "crate";
+            renderCartPopover();
+          }
+        });
+
+        document.querySelectorAll(".nav-link").forEach((link) => {
+          link.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            document.querySelectorAll(".nav-link").forEach((l) => l.classList.remove("active"));
+            link.classList.add("active");
+            const key = link.dataset.nav;
+            if (key === "flavours") {
+              closePopover();
+            } else if (activePopover === key) {
+              closePopover();
+            } else if (key === "reviews") {
+              activePopover = "reviews";
+              renderReviewsPopover(link);
+            } else {
+              activePopover = key;
+              renderNavPopover(key, link);
+            }
+          });
+        });
+
+        logoEl.addEventListener("click", (e) => {
+          e.preventDefault();
+          closePopover();
+          selectFlavour(0);
+        });
+
+        document.addEventListener("pointerdown", (e) => {
+          if (
+            activePopover &&
+            !popoverEl.contains(e.target) &&
+            !ingBtn.contains(e.target) &&
+            !labelRowEl.contains(e.target) &&
+            !myTinBtn.contains(e.target) &&
+            !navEl.contains(e.target) &&
+            !langBtn.contains(e.target)
+          ) {
+            closePopover();
+          }
+        });
+
+        // Flavour switching controls
+        arrUp.addEventListener("click", () => selectFlavour(currentIdx - 1));
+        arrDown.addEventListener("click", () => selectFlavour(currentIdx + 1));
+
+        window.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            closePopover();
+            return;
+          }
+          const tag = document.activeElement ? document.activeElement.tagName : "";
+          if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+          if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+            e.preventDefault();
+            selectFlavour(currentIdx + 1);
+          } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+            e.preventDefault();
+            selectFlavour(currentIdx - 1);
+          }
+        });
+
+        let wheelAcc = 0;
+        let wheelTimer = null;
+        window.addEventListener(
+          "wheel",
+          (e) => {
+            if (transitioning || activePopover) return;
+            wheelAcc += e.deltaY;
+            clearTimeout(wheelTimer);
+            wheelTimer = setTimeout(() => {
+              wheelAcc = 0;
+            }, 300);
+
+            if (Math.abs(wheelAcc) > 60) {
+              const dir = wheelAcc > 0 ? 1 : -1;
+              wheelAcc = 0;
+              selectFlavour(currentIdx + dir);
+            }
+          },
+          { passive: true }
+        );
+
+        let touchStart = null;
+        window.addEventListener(
+          "touchstart",
+          (e) => {
+            if (e.touches.length !== 1 || activePopover) return;
+            if (e.target.closest("button, a, .popover")) {
+              touchStart = null;
+              return;
+            }
+            touchStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+          },
+          { passive: true }
+        );
+
+        window.addEventListener(
+          "touchend",
+          (e) => {
+            if (!touchStart || transitioning) return;
+            const t = e.changedTouches[0];
+            const dx = t.clientX - touchStart.x;
+            const dy = t.clientY - touchStart.y;
+            touchStart = null;
+
+            if (Math.abs(dx) > 50 || Math.abs(dy) > 50) {
+              if (Math.abs(dx) >= Math.abs(dy)) {
+                selectFlavour(currentIdx + (dx < 0 ? 1 : -1));
+              } else {
+                selectFlavour(currentIdx + (dy < 0 ? 1 : -1));
+              }
+            }
+          },
+          { passive: true }
+        );
+
+        // One rAF loop
+        let targetMx = 0;
+        let targetMy = 0;
+        let mx = 0;
+        let my = 0;
+        let lastSparkAt = 0;
+
+        window.addEventListener(
+          "pointermove",
+          (e) => {
+            targetMx = e.clientX / Math.max(1, window.innerWidth) - 0.5;
+            targetMy = e.clientY / Math.max(1, window.innerHeight) - 0.5;
+            const now = performance.now();
+            if (now - lastSparkAt > 42) {
+              lastSparkAt = now;
+              emitPointerSpark(e.clientX, e.clientY);
+            }
+          },
+          { passive: true }
+        );
+
+        window.addEventListener(
+          "deviceorientation",
+          (e) => {
+            if (typeof e.gamma === "number" && typeof e.beta === "number") {
+              targetMx = Math.max(-0.5, Math.min(0.5, e.gamma / 45));
+              targetMy = Math.max(-0.5, Math.min(0.5, (e.beta - 35) / 45));
+            }
+          },
+          { passive: true }
+        );
+
+        const pxWrappers = Array.from(document.querySelectorAll(".art .px")).map((el) => ({
+          el,
+          d: Number(el.dataset.d || 0),
+        }));
+
+        const floatItems = [
+          { el: fruitFl, amp: 8, rot: 3.5, phase: 1.2, speed: 0.55 },
+          { el: splashFl, amp: 2.5, rot: 0.5, phase: 2, speed: 0.45 },
+          { el: stickerFl, amp: 3, rot: 5, phase: 0.4, speed: 0.8 },
+          ...dropSlots.map((s) => ({ el: s.fl, amp: s.amp, rot: s.rot, phase: s.phase, speed: s.speed })),
+        ];
+
+        let prevTime = performance.now();
+
+        function tick(now) {
+          const dt = Math.min(0.05, Math.max(0.001, (now - prevTime) * 0.001));
+          prevTime = now;
+          const t = now * 0.001;
+
+          mx += (targetMx - mx) * 0.06;
+          my += (targetMy - my) * 0.06;
+
+          for (let i = 0; i < pxWrappers.length; i++) {
+            const { el, d } = pxWrappers[i];
+            el.style.transform = `translate3d(${(-mx * d * 2).toFixed(2)}px, ${(-my * d * 1.4).toFixed(2)}px, 0)`;
+          }
+
+          skylineEl.style.transform = `translate3d(${(-mx * 16).toFixed(2)}px, 0, 0)`;
+
+          if (!reducedMotion.matches) {
+            can3dEl.style.transform = `rotateX(${(-my * 12).toFixed(2)}deg) rotateY(${(mx * 16).toFixed(2)}deg)`;
+            renderCondensation(dt);
+
+            for (let i = 0; i < floatItems.length; i++) {
+              const { el, amp, rot, phase, speed } = floatItems[i];
+              const a = t * speed + phase;
+              const tx = Math.cos(a * 0.8) * amp * 0.5;
+              const ty = Math.sin(a) * amp;
+              const rz = Math.sin(a * 0.7) * rot;
+              el.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) rotate(${rz.toFixed(2)}deg)`;
+            }
+
+            const W = layout.W;
+            const H = layout.H;
+            vfxCtx.clearRect(0, 0, W, H);
+
+            const f = FLAVOURS[currentIdx];
+
+            for (let i = 0; i < ambientBubbles.length; i++) {
+              const b = ambientBubbles[i];
+              b.y -= b.vy * dt;
+              if (b.y < -0.05) {
+                b.y = 1.05;
+                b.x = Math.random();
+              }
+              const bx = (b.x + Math.sin(t * b.wobbleFreq + b.phase) * b.wobbleAmp) * W - mx * 18;
+              const by = b.y * H - my * 12;
+
+              vfxCtx.save();
+              vfxCtx.globalAlpha = b.alpha;
+              if (b.spark) {
+                vfxCtx.fillStyle = "#fff5ea";
+                vfxCtx.beginPath();
+                vfxCtx.arc(bx, by, b.r * 0.85, 0, Math.PI * 2);
+                vfxCtx.fill();
+              } else {
+                vfxCtx.strokeStyle = "#fff5ea";
+                vfxCtx.lineWidth = 1.1;
+                vfxCtx.beginPath();
+                vfxCtx.arc(bx, by, b.r, 0, Math.PI * 2);
+                vfxCtx.stroke();
+                vfxCtx.fillStyle = f.glow;
+                vfxCtx.globalAlpha = b.alpha * 0.35;
+                vfxCtx.fill();
+              }
+              vfxCtx.restore();
+            }
+
+            for (let i = burstParticles.length - 1; i >= 0; i--) {
+              const p = burstParticles[i];
+              p.life += dt;
+              if (p.life >= p.maxLife) {
+                burstParticles.splice(i, 1);
+                continue;
+              }
+              const prog = p.life / p.maxLife;
+              p.vx *= 0.96;
+              p.vy = p.vy * 0.96 + 220 * dt;
+              p.x += p.vx * dt;
+              p.y += p.vy * dt;
+
+              vfxCtx.save();
+              vfxCtx.globalAlpha = (1 - prog) * 0.92;
+              if (p.isRing) {
+                vfxCtx.strokeStyle = p.color;
+                vfxCtx.lineWidth = 1.6;
+                vfxCtx.beginPath();
+                vfxCtx.arc(p.x, p.y, p.r * (0.7 + prog * 1.1), 0, Math.PI * 2);
+                vfxCtx.stroke();
+              } else {
+                vfxCtx.fillStyle = p.color;
+                vfxCtx.beginPath();
+                vfxCtx.arc(p.x, p.y, p.r * (1 - prog * 0.4), 0, Math.PI * 2);
+                vfxCtx.fill();
+              }
+              vfxCtx.restore();
+            }
+          } else {
+            can3dEl.style.transform = "";
+            condCtx.clearRect(0, 0, 275, 615);
+            vfxCtx.clearRect(0, 0, layout.W, layout.H);
+            for (let i = 0; i < floatItems.length; i++) {
+              floatItems[i].el.style.transform = "";
+            }
+          }
+
+          requestAnimationFrame(tick);
+        }
+
+        window.addEventListener("resize", () => {
+          updateLayout();
+          if (activePopover && !(document.activeElement && popoverEl.contains(document.activeElement))) {
+            closePopover();
+          }
+        });
+
+        async function init() {
+          updateLayout();
+          setBaseColours(FLAVOURS[0]);
+
+          await Promise.all([assetsReadyPromise, document.fonts.ready]);
+
+          const letters = applyFlavourContent(0);
+          applyLanguageUI();
+          updateLayout();
+          if (!reducedMotion.matches) {
+            prepBurstFromState(letters, true);
+          }
+          artEl.style.visibility = "visible";
+          playBurstIn(letters, true);
+          requestAnimationFrame(tick);
+        }
+
+        init();
+      })();
+    </script>
+  </body>
+</html>
